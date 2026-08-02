@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kombinasi Transformasi Fungsi - Puncak Pembelajaran</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+            svg: { fontCache: 'global' },
+            startup: { pageReady: () => MathJax.startup.defaultPageReady() }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Tema Puncak Pembelajaran: Gradien Elegan Emas-Ungu-Biru Gelap */
+            background: linear-gradient(135deg, #0f172a 0%, #2e1065 50%, #78350f 100%); 
+            color: #1e293b;
+            min-height: 100vh;
+            overflow: hidden; 
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100%;
+            max-width: 1120px;
+            height: calc(100vh - 100px); /* Disesuaikan untuk panel bawah */
+            margin: 10px auto 0;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.3); /* Aksen emas */
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            padding: 40px;
+            min-height: 100%;
+            flex-direction: column;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terpadu-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #eab308, #d97706);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        /* Nav Bar & Marquee Layout Khusus */
+        .bottom-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            z-index: 50;
+            border-top: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        /* Marquee Text - Muncul dari belakang Timer */
+        .marquee-container {
+            position: relative;
+            height: 36px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .timer-overlay {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            background: #0f172a; /* Solid background untuk menutupi teks */
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 10;
+            border-left: 2px solid #eab308;
+            box-shadow: -15px 0 20px -5px rgba(0,0,0,0.8);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-150%); }
+        }
+        
+        .marquee-text {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+            padding-right: 350px; /* Jarak agar tidak menabrak timer secara visual saat loop */
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .font-arabic { font-family: 'Amiri', serif; }
+        
+        /* Highlight styles */
+        .gold-glow { text-shadow: 0 0 10px rgba(234, 179, 8, 0.5); }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <div class="slide-container">
+        
+        <div id="slide-1" class="slide active items-center justify-center text-center">
+            <div class="terpadu-label">-</div>
+            
+            <a href="https://freeimage.host/" target="_blank" class="mb-4">
+                <img src="https://iili.io/CNjId6g.png" alt="Logo Sekolah" border="0" class="h-28 object-contain drop-shadow-xl">
+            </a>
+            
+            <div class="bg-gradient-to-r from-amber-100 to-orange-50 text-amber-800 px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-4 border border-amber-200 uppercase shadow-sm">
+                Pertemuan 5 - Puncak Pembelajaran
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-2 leading-tight">
+                Kombinasi Transformasi Fungsi
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-semibold text-purple-700 mb-4">
+                Menggabungkan Translasi, Refleksi, Dilatasi & Rotasi
+            </h2>
+            
+            <div class="mb-6 space-y-1">
+                <p class="text-xl font-bold text-slate-700">SMA Islam Terpadu Al Ishlah</p>
+                <p class="text-lg text-slate-600">Oleh: Rahmat Djafar, S.Pd., Gr</p>
+            </div>
+            
+            <div class="bg-slate-50 border-l-4 border-purple-600 p-6 rounded-r-xl max-w-4xl w-full text-left mt-2 shadow-md">
+                <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">🎯 Tujuan Pembelajaran:</h3>
+                <ol class="list-decimal list-inside text-slate-700 space-y-2 font-medium text-lg">
+                    <li>Menganalisis pengaruh <b>urutan transformasi</b> terhadap hasil akhir grafik fungsi.</li>
+                    <li>Menentukan persamaan fungsi hasil kombinasi dua atau lebih transformasi.</li>
+                    <li>Menciptakan desain motif digital berbasis kombinasi transformasi.</li>
+                    <li>Menginternalisasi nilai keteraturan ciptaan Allah melalui aturan transformasi.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="slide-2" class="slide">
+            <div class="terpadu-label">🔍 TELAAH</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Sadari Masalahnya: Apakah Urutan Berpengaruh?</h2>
+            
+            <p class="text-lg text-slate-700 mb-4 mt-2">
+                Perhatikan fungsi asal \( f(x) = x^2 \). Kita akan melakukan dua transformasi yang sama, tetapi dengan <b>urutan yang dibalik</b>.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 items-stretch mb-6">
+                <!-- Skenario A -->
+                <div class="flex-1 bg-red-50 border-2 border-red-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white px-3 py-1 rounded-bl-lg font-bold text-sm">Skenario A</div>
+                    <ol class="list-decimal list-inside space-y-2 font-semibold text-red-900 mt-4">
+                        <li>Refleksi terhadap Sumbu X</li>
+                        <li>Translasi ke kanan 3 satuan</li>
+                    </ol>
+                    <p class="mt-4 text-center text-red-700 font-mono text-lg bg-white p-2 rounded border border-red-100">\( y = -(x-3)^2 \)</p>
+                </div>
+                
+                <!-- Skenario B -->
+                <div class="flex-1 bg-blue-50 border-2 border-blue-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-blue-500 text-white px-3 py-1 rounded-bl-lg font-bold text-sm">Skenario B</div>
+                    <ol class="list-decimal list-inside space-y-2 font-semibold text-blue-900 mt-4">
+                        <li>Translasi ke kanan 3 satuan</li>
+                        <li>Refleksi terhadap Sumbu X</li>
+                    </ol>
+                    <p class="mt-4 text-center text-blue-700 font-mono text-lg bg-white p-2 rounded border border-blue-100">\( y = -(x-3)^2 \)</p>
+                </div>
+            </div>
+
+            <div class="bg-amber-100 border-l-4 border-amber-500 p-5 rounded-r-xl shadow-md">
+                <h4 class="font-bold text-amber-900 text-xl mb-2 flex items-center gap-2">🤔 Pertanyaan Pemantik:</h4>
+                <p class="text-slate-800 text-lg leading-relaxed">
+                    Pada Skenario A dan B di atas, hasil akhirnya ternyata <b>SAMA</b> meskipun urutannya dibalik.<br><br>
+                    Namun, apakah ini berlaku untuk <b>SEMUA</b> jenis kombinasi transformasi? 
+                    Bagaimana jika kita menggabungkan Translasi dengan Dilatasi? Mari kita buktikan di tahap selanjutnya!
+                </p>
+            </div>
+        </div>
+
+        <div id="slide-3" class="slide">
+            <div class="terpadu-label">🔬 EKSPLORASI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-1 border-b-2 border-slate-200 pb-2">Simulator Kombinasi: Cari Tahu, Buktikan Sendiri</h2>
+            <p class="text-slate-600 mb-3 text-sm">Eksperimen dengan urutan. Klik "Tukar Urutan" untuk melihat apakah transformasinya komutatif (hasilnya tetap sama walau dibalik).</p>
+            
+            <div class="flex flex-col lg:flex-row gap-4 h-[500px]">
+                <!-- Panel Kontrol -->
+                <div class="w-full lg:w-[40%] bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col overflow-y-auto">
+                    
+                    <div class="mb-4">
+                        <label class="block font-bold text-slate-800 mb-1 text-sm">Fungsi Dasar \( f(x) \):</label>
+                        <select id="sim-base" class="w-full p-2 border-2 border-slate-300 rounded-lg outline-none focus:border-purple-500 font-mono text-sm bg-white" onchange="updateSimulation()">
+                            <option value="quad">x² (Parabola)</option>
+                            <option value="lin">2x + 1 (Linear)</option>
+                            <option value="quad2">x² - 2x (Parabola Geser)</option>
+                        </select>
+                    </div>
+
+                    <!-- Tahap 1 -->
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg mb-3">
+                        <h4 class="font-bold text-emerald-800 mb-2 text-sm border-b border-emerald-200 pb-1">1️⃣ Tahap Pertama</h4>
+                        <select id="sim-t1-type" class="w-full p-1.5 border border-emerald-300 rounded bg-white text-sm mb-2" onchange="updateSimUI(1)">
+                            <option value="trans_x">Translasi Horizontal</option>
+                            <option value="trans_y">Translasi Vertikal</option>
+                            <option value="ref_x">Refleksi Sumbu X</option>
+                            <option value="ref_y">Refleksi Sumbu Y</option>
+                            <option value="dil_y">Dilatasi Vertikal (Skala Y)</option>
+                        </select>
+                        <div id="sim-t1-param-box" class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-emerald-700 w-16">Nilai:</label>
+                            <input type="number" id="sim-t1-val" value="2" step="1" class="w-full p-1 border border-emerald-300 rounded text-center" oninput="updateSimulation()">
+                        </div>
+                    </div>
+
+                    <!-- Tombol Tukar -->
+                    <div class="flex justify-center -my-1 relative z-10">
+                        <button onclick="swapTransformations()" class="bg-amber-500 hover:bg-amber-600 text-white p-2 rounded-full shadow-lg transform transition hover:scale-110 border-2 border-white" title="Tukar Urutan">
+                            ⇅ Tukar
+                        </button>
+                    </div>
+
+                    <!-- Tahap 2 -->
+                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg mt-1 mb-3">
+                        <h4 class="font-bold text-rose-800 mb-2 text-sm border-b border-rose-200 pb-1">2️⃣ Tahap Kedua</h4>
+                        <select id="sim-t2-type" class="w-full p-1.5 border border-rose-300 rounded bg-white text-sm mb-2" onchange="updateSimUI(2)">
+                            <option value="ref_x" selected>Refleksi Sumbu X</option>
+                            <option value="trans_x">Translasi Horizontal</option>
+                            <option value="trans_y">Translasi Vertikal</option>
+                            <option value="ref_y">Refleksi Sumbu Y</option>
+                            <option value="dil_y">Dilatasi Vertikal (Skala Y)</option>
+                        </select>
+                        <div id="sim-t2-param-box" class="hidden items-center gap-2">
+                            <label class="text-sm font-medium text-rose-700 w-16">Nilai:</label>
+                            <input type="number" id="sim-t2-val" value="-2" step="1" class="w-full p-1 border border-rose-300 rounded text-center" oninput="updateSimulation()">
+                        </div>
+                    </div>
+
+                    <div id="sim-status" class="mt-auto text-center font-bold p-2 rounded-lg border-2 text-sm transition-colors duration-300">
+                        <!-- Komutatif Status -->
+                    </div>
+                </div>
+                
+                <!-- Panel Kanvas & Aljabar -->
+                <div class="w-full lg:w-[60%] flex flex-col gap-3">
+                    <div class="bg-white rounded-xl shadow-inner border border-slate-200 relative flex-1 overflow-hidden">
+                        <canvas id="comboCanvas" class="w-full h-full"></canvas>
+                        
+                        <!-- Legenda -->
+                        <div class="absolute top-2 left-2 bg-white/90 p-2 rounded shadow text-xs font-semibold border border-slate-100">
+                            <div class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> Asli \(f(x)\)</div>
+                            <div class="flex items-center gap-1 mt-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Tahap 1</div>
+                            <div class="flex items-center gap-1 mt-1"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Akhir (Kombinasi)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alur Aljabar -->
+                    <div class="bg-slate-900 text-slate-100 p-3 rounded-xl border-l-4 border-amber-400 font-mono text-sm overflow-x-auto shadow-md">
+                        <div id="sim-eq-base" class="text-blue-300 mb-1">f(x) = x²</div>
+                        <div id="sim-eq-t1" class="text-emerald-400 mb-1 pl-4">↳ Tahap 1: g(x) = ...</div>
+                        <div id="sim-eq-t2" class="text-rose-400 font-bold pl-8">↳ Tahap 2: h(x) = ...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide">
+            <div class="terpadu-label">📝 RUMUSKAN</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Simpulkan Konsep Sifat Komutatif</h2>
+            <p class="text-slate-700 mb-4 text-lg">
+                Sifat <b>komutatif</b> berarti urutan pengerjaan tidak mengubah hasil akhir. Berdasarkan eksplorasi tadi, apakah urutan transformasi boleh dibalik?
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-green-100 p-3 border-b border-green-200 flex items-center justify-between">
+                        <h3 class="font-bold text-green-800 text-lg">✅ Komutatif (Boleh Dibalik)</h3>
+                        <span class="text-2xl">🔄</span>
+                    </div>
+                    <ul class="p-4 space-y-3 text-slate-700 font-medium">
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-500"></div> Translasi + Translasi</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-500"></div> Refleksi Sumbu X + Translasi Horizontal</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-500"></div> Refleksi Sumbu Y + Translasi Vertikal</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-500"></div> Dilatasi + Refleksi (Sumbu sama)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-red-100 p-3 border-b border-red-200 flex items-center justify-between">
+                        <h3 class="font-bold text-red-800 text-lg">❌ TIDAK Komutatif (Hati-hati!)</h3>
+                        <span class="text-2xl">⚠️</span>
+                    </div>
+                    <ul class="p-4 space-y-3 text-slate-700 font-medium">
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-500"></div> <b>Translasi + Dilatasi</b> (Beda Hasil!)</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-500"></div> Translasi Vertikal + Refleksi Sumbu X</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-500"></div> Translasi Horizontal + Refleksi Sumbu Y</li>
+                        <li class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-500"></div> Rotasi + Translasi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-purple-800 to-indigo-900 text-white p-5 rounded-xl shadow-lg border border-purple-400">
+                <h4 class="font-bold text-xl mb-2 text-amber-300">Kesimpulan Penting:</h4>
+                <p class="text-lg leading-relaxed text-purple-100">
+                    "Urutan dalam kombinasi transformasi <b>WAJIB</b> diperhatikan dan dilakukan secara bertahap sesuai urutan pada soal, kecuali untuk pasangan tertentu yang sudah terbukti komutatif secara aljabar."
+                </p>
+            </div>
+        </div>
+
+        <div id="slide-5" class="slide">
+            <div class="terpadu-label">💼 APLIKASI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Uji Kemampuanmu</h2>
+            <p class="text-slate-600 mb-4">Mari terapkan konsep yang telah dirumuskan untuk menyelesaikan masalah kontekstual.</p>
+            
+            <div class="space-y-6">
+                <!-- Masalah 1 -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-500"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Kasus 1: Desain Logo Perusahaan</h3>
+                    <p class="text-slate-700 mb-4 text-lg">
+                        Seorang desainer logo membuat kurva lengkung dengan fungsi dasar \( f(x)=x^2-2x \). Ia ingin memodifikasinya dengan dua langkah: <br>
+                        (1) <b>Dilatasi vertikal</b> dengan faktor 3, KEMUDIAN <br>
+                        (2) <b>Translasi ke bawah</b> sejauh 4 satuan. <br>
+                        Tentukan persamaan akhir dari kurva logo tersebut!
+                    </p>
+                    <button onclick="toggleSolusi('sol-app-1', this)" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition shadow">Tampilkan Jawaban & Langkah</button>
+                    
+                    <div id="sol-app-1" class="hidden mt-4 bg-slate-50 p-4 rounded-lg border border-slate-200 text-slate-800 space-y-2 font-mono text-sm">
+                        <p><b>Fungsi Awal:</b> \( f(x) = x^2 - 2x \)</p>
+                        <p class="text-emerald-700"><b>Langkah 1 (Dilatasi Vertikal k=3):</b> Kalikan seluruh fungsi dengan 3.</p>
+                        <p>\( g(x) = 3 \cdot (x^2 - 2x) = 3x^2 - 6x \)</p>
+                        <p class="text-rose-700 mt-2"><b>Langkah 2 (Translasi ke bawah 4 satuan):</b> Kurangi hasil sebelumnya dengan 4.</p>
+                        <p>\( h(x) = g(x) - 4 \)</p>
+                        <p class="text-lg font-bold text-blue-800 mt-2 bg-blue-100 inline-block px-3 py-1 rounded">Persamaan Akhir: \( h(x) = 3x^2 - 6x - 4 \)</p>
+                    </div>
+                </div>
+
+                <!-- Masalah 2 (HOTS) -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-amber-500"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">🔥 Kasus 2: Analisis HOTS</h3>
+                    <p class="text-slate-700 mb-4 text-lg">
+                        Jika pada kasus di atas urutannya dibalik: <br>
+                        (1) <b>Translasi ke bawah</b> 4 satuan DULU, BARU <br>
+                        (2) <b>Dilatasi vertikal</b> dengan faktor 3. <br>
+                        Apakah hasil akhirnya akan sama? Buktikan dengan aljabar!
+                    </p>
+                    <button onclick="toggleSolusi('sol-app-2', this)" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2 px-5 rounded-lg text-sm transition shadow">Tampilkan Pembuktian</button>
+                    
+                    <div id="sol-app-2" class="hidden mt-4 bg-slate-50 p-4 rounded-lg border border-slate-200 text-slate-800 space-y-2 font-mono text-sm">
+                        <p><b>Fungsi Awal:</b> \( f(x) = x^2 - 2x \)</p>
+                        <p class="text-rose-700"><b>Langkah 1 (Translasi Bawah 4):</b> \( p(x) = f(x) - 4 = x^2 - 2x - 4 \)</p>
+                        <p class="text-emerald-700 mt-2"><b>Langkah 2 (Dilatasi Vertikal k=3):</b> Kalikan SELURUH persamaan hasil dengan 3.</p>
+                        <p>\( q(x) = 3 \cdot p(x) \)</p>
+                        <p>\( q(x) = 3 \cdot (x^2 - 2x - 4) \)</p>
+                        <p class="text-lg font-bold text-amber-800 mt-2 bg-amber-100 inline-block px-3 py-1 rounded">Persamaan Akhir: \( q(x) = 3x^2 - 6x - 12 \)</p>
+                        
+                        <div class="mt-4 p-3 bg-red-100 border-l-4 border-red-500 text-red-900 font-sans font-medium">
+                            <b>Kesimpulan:</b> Hasilnya BERBEDA! (\( 3x^2 - 6x - 4 \neq 3x^2 - 6x - 12 \)). Ini membuktikan bahwa kombinasi Translasi Vertikal dan Dilatasi Vertikal <b>tidak komutatif</b>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
+            <div class="terpadu-label">🎮 GAMIFIKASI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Tantangan Rebutan: Master Kombinasi</h2>
+            
+            <div id="quiz-container" class="max-w-4xl mx-auto w-full h-[480px] flex flex-col mt-4 bg-slate-50 rounded-xl border-2 border-purple-200 shadow-md relative overflow-hidden">
+                
+                <!-- Setup Screen -->
+                <div id="quiz-setup" class="flex-1 flex flex-col items-center justify-center p-8 text-center relative z-10">
+                    <div class="text-7xl mb-4 drop-shadow-md">🏆</div>
+                    <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-amber-600 mb-2">Cerdas Cermat 15 Soal</h3>
+                    <p class="text-slate-600 mb-8 max-w-lg">Pertarungan akhir! Soal mencakup pilihan ganda, isian singkat, dan menjodohkan. Guru akan memilih kelompok tercepat yang mengangkat tangan.</p>
+                    
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-8">
+                        <label class="font-bold text-slate-700 text-lg">Jumlah Kelompok Bertanding:</label>
+                        <input type="number" id="group-count" min="2" max="8" value="4" class="w-20 text-2xl font-bold text-center border-b-2 border-purple-500 focus:outline-none bg-transparent text-purple-800">
+                    </div>
+
+                    <button onclick="initQuiz()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-4 px-10 rounded-full shadow-xl transform transition hover:scale-105 text-lg border-2 border-white/20">
+                        MULAI PERTANDINGAN
+                    </button>
+                </div>
+
+                <!-- Active Quiz Screen -->
+                <div id="quiz-active" class="hidden flex-col h-full bg-white relative z-10">
+                    <!-- Header Kuis -->
+                    <div class="bg-slate-900 text-white p-3 flex justify-between items-center shrink-0">
+                        <div class="bg-white/20 px-4 py-1 rounded-full font-bold tracking-wide" id="quiz-progress">Soal 1 / 15</div>
+                        <!-- Mini Scoreboard (Horizontal Scroll) -->
+                        <div class="flex gap-3 overflow-x-auto px-2 pb-1" id="mini-scoreboard"></div>
+                    </div>
+
+                    <!-- Area Soal -->
+                    <div class="flex-1 p-6 flex flex-col overflow-y-auto">
+                        <div class="text-xl md:text-2xl font-bold text-slate-800 mb-6 leading-relaxed" id="quiz-question">
+                            <!-- Pertanyaan dimuat dari JS -->
+                        </div>
+                        
+                        <!-- Area Jawaban (Opsi/Input/Dropdown) -->
+                        <div id="quiz-interaction-area" class="w-full flex-1"></div>
+                    </div>
+                    
+                    <!-- Feedback & Award Area (Bottom Sticky) -->
+                    <div class="border-t-4 border-slate-100 bg-slate-50 p-4 shrink-0 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+                        <div id="quiz-feedback" class="hidden text-center font-bold text-lg mb-3 py-2 rounded-lg border-2"></div>
+                        
+                        <div id="quiz-award-area" class="hidden">
+                            <p class="text-center font-bold text-slate-600 text-sm mb-2 uppercase tracking-widest">🏆 Poin (+10) Diberikan Kepada:</p>
+                            <div id="group-award-buttons" class="flex flex-wrap justify-center gap-2">
+                                <!-- Tombol kelompok dimuat dari JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="quiz-result" class="hidden h-full text-center p-8 bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 rounded-xl relative overflow-y-auto z-10">
+                    <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+                    <div class="text-6xl mb-2 relative z-10 animate-bounce">🏅</div>
+                    <h3 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-500 mb-2 relative z-10">Papan Pemenang</h3>
+                    <p class="text-indigo-200 mb-6 relative z-10">Hasil akhir pertarungan kombinasi transformasi:</p>
+                    
+                    <div id="leaderboard-container" class="space-y-3 max-w-lg mx-auto mb-8 relative z-10">
+                        <!-- Leaderboard dimuat dari JS -->
+                    </div>
+
+                    <button onclick="resetToSetup()" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold py-3 px-8 rounded-full relative z-10 transition">Kembali ke Pengaturan</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-7" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Pameran Karya: Desain Motif Transformasi</h2>
+            <p class="text-slate-600 mb-6 text-lg">Presentasikan desain motif digital/manual yang telah kelompok kalian buat menggunakan kombinasi minimal 3 transformasi fungsi!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                
+                <!-- Galeri Placeholder 1 -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-r from-blue-100 to-indigo-100 relative p-4 flex items-center justify-center overflow-hidden">
+                        <!-- Abstract shapes representing transformations -->
+                        <div class="absolute w-16 h-16 bg-blue-500/40 rounded-full blur-md top-4 left-10 group-hover:translate-x-10 transition duration-700"></div>
+                        <div class="absolute w-20 h-20 bg-purple-500/40 rounded-lg blur-md bottom-2 right-10 rotate-45 group-hover:rotate-90 transition duration-700"></div>
+                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 1</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                        <h3 class="font-bold text-lg text-indigo-900">Kelompok Al-Khawarizmi</h3>
+                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = |x| \)</p>
+                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Dilatasi k=2, Rotasi 90°, Translasi (3, -2)</p>
+                    </div>
+                </div>
+
+                <!-- Galeri Placeholder 2 -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-r from-emerald-100 to-teal-100 relative p-4 flex items-center justify-center overflow-hidden">
+                        <div class="absolute w-full h-2 bg-emerald-500/30 transform rotate-12 group-hover:-rotate-12 transition duration-700"></div>
+                        <div class="absolute w-full h-2 bg-teal-500/30 transform -rotate-12 group-hover:rotate-12 transition duration-700"></div>
+                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 2</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                        <h3 class="font-bold text-lg text-teal-900">Kelompok Al-Kindi</h3>
+                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = x^2 \)</p>
+                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Refleksi Y, Refleksi X, Translasi (-2, 5)</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-8 bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2">📢 Instruksi Presentasi:</h4>
+                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                    <li>Sebutkan fungsi dasar yang digunakan.</li>
+                    <li>Jelaskan urutan transformasi yang diterapkan langkah demi langkah.</li>
+                    <li>Sebutkan fungsi persamaan akhir dari desain kalian.</li>
+                    <li>Sampaikan satu nilai positif (refleksi) yang didapat saat mengerjakan proyek ini.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="slide-8" class="slide">
+            <div class="terpadu-label">🌍 DUNIAWI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Apa Manfaatnya Buatmu?</h2>
+            <p class="text-slate-600 mb-8 text-lg">Kombinasi transformasi bukan sekadar rumus di atas kertas. Konsep ini adalah fondasi dari berbagai industri kreatif dan teknologi modern.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Animasi -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4">🎮</div>
+                    <h3 class="font-bold text-slate-800 text-xl mb-2">Game & Animasi 3D</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Saat karakter game berjalan (Translasi), membalikkan badan (Refleksi), menjadi raksasa (Dilatasi), dan melompat memutar (Rotasi), sistem grafis menghitung ratusan kombinasi matriks transformasi dalam milidetik.
+                    </p>
+                </div>
+                
+                <!-- Arsitektur -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4">🕌</div>
+                    <h3 class="font-bold text-slate-800 text-xl mb-2">Arsitektur Megah</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Desain kubah masjid, pola ubin simetris di Andalusia, atau menara gedung pencakar langit mendasarkan strukturnya pada pengulangan pola melalui pencerminan dan pemutaran untuk keindahan visual dan keseimbangan beban.
+                    </p>
+                </div>
+                
+                <!-- Desain Grafis -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="font-bold text-slate-800 text-xl mb-2">Desain Pola & Fashion</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Desainer tekstil, pembuat pola batik, atau logo kaligrafi menggunakan <i>software</i> desain untuk mereplikasi satu motif dasar (dirotasi, digeser, dicerminkan) hingga membentuk jalinan karya seni yang memukau.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-9" class="slide">
+            <div class="terpadu-label">🕌 UKHROWI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Ilmu Ini untuk Allah</h2>
+            
+            <div class="flex flex-col items-center justify-center h-full mt-4 space-y-6">
+                
+                <div class="text-center px-4 w-full">
+                    <h3 class="text-emerald-900 mb-2 font-arabic leading-relaxed" style="font-size: 2rem; line-height: 2;">
+                        مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ
+                    </h3>
+                    <p class="text-sm font-bold text-slate-500 mb-2 uppercase tracking-widest">QS. Al-Mulk (67): 3</p>
+                    <p class="text-slate-700 italic text-lg max-w-3xl mx-auto">
+                        "Kamu tidak akan melihat sesuatu yang tidak seimbang pada ciptaan Tuhan Yang Maha Pengasih. Maka lihatlah sekali lagi, adakah kamu lihat sesuatu yang cacat?"
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border-2 border-emerald-100 shadow-md w-full max-w-4xl text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                    <h4 class="font-bold text-emerald-800 mb-3 text-xl">Pesan Guru:</h4>
+                    <p class="text-slate-700 leading-relaxed text-lg">
+                        Matematika transformasi fungsi mengajarkan kita tentang <b>keteraturan dan keseimbangan</b>. Setiap pergeseran, pencerminan, perubahan skala, dan pemutaran memiliki aturan tegas yang harus diikuti agar menghasilkan bentuk yang tepat.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed text-lg mt-2 font-semibold text-emerald-700">
+                        Begitu pula alam semesta ini berjalan dengan aturan-Nya (Sunnatullah) yang sempurna. Tidak ada yang berubah secara acak, semuanya terukur, teratur, dan tunduk pada kehendak Allah.
+                    </p>
+                </div>
+
+                <div class="w-full max-w-4xl bg-amber-50 rounded-xl p-5 border border-amber-200 text-left shadow-sm">
+                    <p class="text-amber-800 font-bold mb-2 flex items-center gap-2"><span class="text-xl">📓</span> Jurnal Refleksi Diri:</p>
+                    <p class="text-slate-800 text-sm mb-3">Setelah mempelajari semua jenis transformasi dan kombinasinya, tuliskan di buku catatanmu:</p>
+                    <ul class="list-disc list-inside text-slate-700 text-sm font-medium space-y-1">
+                        <li>3 hal yang membuatmu semakin kagum pada kebesaran rancangan Allah.</li>
+                        <li>Komitmenmu untuk menjaga "keseimbangan/simetri" dalam hidup (antara ibadah, belajar, bermain).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-10" class="slide">
+            <div class="terpadu-label">📌 RINGKASAN</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-6 border-b-2 border-slate-200 pb-2">Kesimpulan Akhir Bab</h2>
+            
+            <div class="bg-slate-900 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden flex-1 flex flex-col justify-center">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">🎓</div>
+                
+                <h3 class="text-2xl font-bold text-amber-400 mb-6 border-b border-slate-700 pb-4">Peta Konsep Transformasi Fungsi:</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-500/20 p-3 rounded-lg text-blue-400 border border-blue-500/30">➡️</div>
+                        <div>
+                            <h4 class="font-bold text-blue-300 text-lg">Translasi (Pergeseran)</h4>
+                            <p class="text-slate-300 font-mono text-sm mt-1">\( f(x \pm a) \pm b \)</p>
+                            <p class="text-slate-400 text-xs mt-1">Bentuk tidak berubah, hanya posisi bergeser.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-emerald-500/20 p-3 rounded-lg text-emerald-400 border border-emerald-500/30">🪞</div>
+                        <div>
+                            <h4 class="font-bold text-emerald-300 text-lg">Refleksi (Pencerminan)</h4>
+                            <p class="text-slate-300 font-mono text-sm mt-1">\( -f(x), f(-x), f^{-1}(x) \)</p>
+                            <p class="text-slate-400 text-xs mt-1">Sumbu X, Sumbu Y, atau Garis identitas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-purple-500/20 p-3 rounded-lg text-purple-400 border border-purple-500/30">🔍</div>
+                        <div>
+                            <h4 class="font-bold text-purple-300 text-lg">Dilatasi (Penskalaan)</h4>
+                            <p class="text-slate-300 font-mono text-sm mt-1">\( k \cdot f(x), f(k \cdot x) \)</p>
+                            <p class="text-slate-400 text-xs mt-1">Merapat atau meregang secara horizontal/vertikal.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-rose-500/20 p-3 rounded-lg text-rose-400 border border-rose-500/30">🔄</div>
+                        <div>
+                            <h4 class="font-bold text-rose-300 text-lg">Rotasi (Pemutaran)</h4>
+                            <p class="text-slate-300 font-mono text-sm mt-1">\( (x,y) \rightarrow (y,-x) \) dll.</p>
+                            <p class="text-slate-400 text-xs mt-1">Dapat mengubah fungsi menjadi relasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-amber-500/10 border border-amber-500/30 p-5 rounded-xl">
+                    <h4 class="font-bold text-amber-400 mb-1 flex items-center gap-2">🧩 Kombinasi Transformasi</h4>
+                    <p class="text-slate-300 text-sm">
+                        Menggabungkan dua atau lebih operasi. <b>Urutan sangat penting!</b> Selalu kerjakan dari langkah pertama secara bertahap, perhatikan kurung dengan teliti, dan ingat hukum komutatif.
+                    </p>
+                </div>
+
+                <div class="text-center mt-auto pt-6 text-slate-400 italic">
+                    "Selamat! Kalian telah menguasai seluruh materi Transformasi Fungsi. Jadikan ilmu ini sebagai bekal berkarya."
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation & Information Bar (Bottom) -->
+    <div class="bottom-panel">
+        
+        <!-- Marquee & Timer Row -->
+        <div class="marquee-container">
+            <!-- Teks Berjalan -->
+            <div class="marquee-text font-semibold text-slate-300 tracking-wide text-[13px] flex items-center gap-6">
+                <span>📘 <b>Mapel:</b> Matematika</span>
+                <span class="text-amber-500">♦</span>
+                <span>📌 <b>Materi:</b> Kombinasi Transformasi Fungsi</span>
+                <span class="text-amber-500">♦</span>
+                <span>🏫 <b>Kelas:</b> XI SMA</span>
+                <span class="text-amber-500">♦</span>
+                <span>🎓 <b>Guru Pengajar:</b> Rahmat Djafar, S.Pd., Gr</span>
+                <span class="text-amber-500">♦</span>
+                <span>🏛️ <b>Sekolah:</b> SMA Islam Terpadu Al Ishlah</span>
+                <span class="text-amber-500">♦</span>
+                <span>🌟 <b>Fase:</b> Puncak Pembelajaran (Pertemuan 5)</span>
+            </div>
+
+            <!-- Panel Waktu (Timer) - Fixed on right, blocking marquee -->
+            <div class="timer-overlay">
+                <div class="flex items-center gap-3">
+                    <div class="flex flex-col items-end border-r border-slate-600 pr-3">
+                        <span class="text-[9px] text-slate-400 uppercase tracking-widest font-bold">Waktu Slide</span>
+                        <span id="slide-timer" class="font-mono text-base font-bold text-amber-400 leading-none mt-0.5">00:00</span>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-[9px] text-slate-400 uppercase tracking-widest font-bold">Sisa Total</span>
+                        <span id="global-timer" class="font-mono text-base font-bold text-emerald-400 leading-none mt-0.5">120:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons Row -->
+        <div class="w-full flex justify-between items-center px-1 py-0.5">
+            
+            <!-- KOTAK PEMBUNGKUS BARU -->
+            <div class="flex items-center gap-2">
+                <!-- Tombol Baru ke index.html -->
+                <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors shadow-md flex items-center gap-1">
+                    &#8962; Menu Utama
+                </a>
+                
+                <!-- Tombol Sebelumnya Bawaan File -->
+                <button onclick="prevSlide()" id="btn-prev" class="bg-white/10 hover:bg-white/20 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                    &#8592; Sebelumnya
+                </button>
+            </div>
+            
+            <div class="text-white/90 text-sm font-semibold tracking-wide" id="slide-indicator">
+                Slide 1 dari 10
+            </div>
+            
+            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                Selanjutnya &#8594;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- TIMER LOGIC ---
+        let globalTimeMax = 120 * 60; // 3 x 40 minutes = 120 mins
+        let globalTimeLeft = globalTimeMax;
+        
+        // Alokasi waktu (menit) per slide. Total harus mendekati 120.
+        // [Pembukaan, Telaah, Eksplorasi, Rumuskan, Aplikasi, Gamifikasi(Paling Lama), Presentasi, Duniawi, Ukhrowi, Ringkasan]
+        const slideAllocations = [5, 10, 15, 10, 15, 30, 15, 10, 5, 5]; 
+        let slideTimeLeft = 0;
+        let timerInterval = null;
+
+        function formatTime(seconds) {
+            const isNeg = seconds < 0;
+            const abs = Math.abs(seconds);
+            const m = Math.floor(abs / 60).toString().padStart(2, '0');
+            const s = (abs % 60).toString().padStart(2, '0');
+            return `${isNeg ? '-' : ''}${m}:${s}`;
+        }
+
+        function updateTimers() {
+            globalTimeLeft--;
+            slideTimeLeft--;
+            
+            const gTimer = document.getElementById('global-timer');
+            const sTimer = document.getElementById('slide-timer');
+
+            gTimer.innerText = formatTime(globalTimeLeft);
+            sTimer.innerText = formatTime(slideTimeLeft);
+
+            if (slideTimeLeft < 0) sTimer.classList.replace('text-amber-400', 'text-red-500');
+            else sTimer.classList.replace('text-red-500', 'text-amber-400');
+
+            if (globalTimeLeft < 0) gTimer.classList.replace('text-emerald-400', 'text-red-500');
+        }
+
+        function startTimers() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimers, 1000);
+        }
+
+        // --- SLIDE NAVIGATION ---
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function updateNav() {
+            document.getElementById('slide-indicator').innerText = `Slide ${currentSlide} dari ${totalSlides}`;
+            document.getElementById('btn-prev').disabled = currentSlide === 1;
+            document.getElementById('btn-next').disabled = currentSlide === totalSlides;
+            
+            slideTimeLeft = slideAllocations[currentSlide - 1] * 60;
+            document.getElementById('slide-timer').innerText = formatTime(slideTimeLeft);
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch(err => console.log(err));
+            }
+
+            if(currentSlide === 3) setTimeout(initCanvas, 100);
+        }
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${n}`).classList.add('active');
+            updateNav();
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; showSlide(currentSlide); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; showSlide(currentSlide); } }
+
+        window.onload = () => {
+            updateNav();
+            startTimers();
+        };
+
+        // UI Toggle Helper
+        function toggleSolusi(id, btn) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                btn.innerText = "Sembunyikan";
+            } else {
+                el.classList.add('hidden');
+                btn.innerText = btn.innerText.includes('Jawaban') ? "Tampilkan Jawaban & Langkah" : "Tampilkan Pembuktian";
+            }
+        }
+
+        // --- SLIDE 3 CANVAS & ALGEBRA SIMULATOR ---
+        let ctx = null, cW = 0, cH = 0, scale = 30; // 30px per unit
+        
+        function initCanvas() {
+            const cvs = document.getElementById('comboCanvas');
+            if(!ctx && cvs) {
+                ctx = cvs.getContext('2d');
+                const rect = cvs.parentElement.getBoundingClientRect();
+                cvs.width = rect.width; cvs.height = rect.height;
+                cW = cvs.width; cH = cvs.height;
+                updateSimulation();
+            }
+        }
+
+        // Base functions
+        function fBase(x, type) {
+            if(type === 'quad') return x*x;
+            if(type === 'lin') return 2*x + 1;
+            if(type === 'quad2') return x*x - 2*x;
+            return 0;
+        }
+
+        // Point transformation
+        function transformPoint(p, type, val) {
+            let x = p.x, y = p.y;
+            val = parseFloat(val);
+            switch(type) {
+                case 'trans_x': x += val; break;
+                case 'trans_y': y += val; break;
+                case 'ref_x': y = -y; break;
+                case 'ref_y': x = -x; break;
+                case 'dil_y': y *= val; break;
+            }
+            return {x, y};
+        }
+
+        // Algebra string builder
+        function buildAlgebraStr(baseType, ops) {
+            // Very simplified string building specific to the 3 base functions
+            let eq = "";
+            let fxStr = baseType === 'quad' ? "x^2" : (baseType === 'lin' ? "2x + 1" : "x^2 - 2x");
+            let steps = [];
+            
+            // Current algebraic state representations
+            let currentInnerX = "x";
+            let currentOuterMult = 1;
+            let currentOuterAdd = 0;
+            let currentTotalSign = 1;
+            
+            let isComplicated = false; // Flag to fallback to generic string if too complex for simple parser
+
+            let eqStr = `f(x) = ${fxStr}`;
+            
+            for(let i=0; i<ops.length; i++) {
+                const op = ops[i].type;
+                const v = parseFloat(ops[i].val);
+                let funcName = i === 0 ? "g(x)" : "h(x)";
+                let stepStr = `↳ Tahap ${i+1}: ${funcName} = `;
+                
+                if(op === 'trans_x') {
+                    let sign = v > 0 ? `-${v}` : `+${-v}`;
+                    stepStr += `f(${currentInnerX}${sign}) [Geser X]`;
+                } else if(op === 'trans_y') {
+                    let sign = v >= 0 ? `+${v}` : `${v}`;
+                    stepStr += `... ${sign} [Geser Y]`;
+                } else if(op === 'ref_x') {
+                    stepStr += `-(...) [Cermin X]`;
+                } else if(op === 'ref_y') {
+                    stepStr += `f(-x) [Cermin Y]`;
+                } else if(op === 'dil_y') {
+                    stepStr += `${v} \\cdot (...) [Dilatasi Y]`;
+                }
+                steps.push(stepStr);
+            }
+            return { eqBase: `f(x) = ${fxStr}`, steps: steps };
+        }
+
+        function updateSimUI(tahap) {
+            const type = document.getElementById(`sim-t${tahap}-type`).value;
+            const paramBox = document.getElementById(`sim-t${tahap}-param-box`);
+            if(type.startsWith('ref_')) paramBox.classList.add('hidden');
+            else paramBox.classList.remove('hidden');
+            updateSimulation();
+        }
+
+        function swapTransformations() {
+            const t1Type = document.getElementById('sim-t1-type').value;
+            const t1Val = document.getElementById('sim-t1-val').value;
+            const t2Type = document.getElementById('sim-t2-type').value;
+            const t2Val = document.getElementById('sim-t2-val').value;
+
+            document.getElementById('sim-t1-type').value = t2Type;
+            document.getElementById('sim-t1-val').value = t2Val;
+            document.getElementById('sim-t2-type').value = t1Type;
+            document.getElementById('sim-t2-val').value = t1Val;
+            
+            updateSimUI(1); updateSimUI(2);
+            // Visual check if commutative logic goes here, updated in updateSimulation
+        }
+
+        function isCommutative(op1, op2) {
+            // Simplified check based on Slide 4 rules
+            if(op1 === op2) return true;
+            if(op1.startsWith('trans_') && op2.startsWith('trans_')) return true;
+            if((op1 === 'ref_x' && op2 === 'trans_x') || (op1 === 'trans_x' && op2 === 'ref_x')) return true;
+            if((op1 === 'ref_y' && op2 === 'trans_y') || (op1 === 'trans_y' && op2 === 'ref_y')) return true;
+            if((op1 === 'ref_x' && op2 === 'dil_y') || (op1 === 'dil_y' && op2 === 'ref_x')) return true;
+            return false;
+        }
+
+        function updateSimulation() {
+            if(!ctx) return;
+            const base = document.getElementById('sim-base').value;
+            const op1 = { type: document.getElementById('sim-t1-type').value, val: document.getElementById('sim-t1-val').value };
+            const op2 = { type: document.getElementById('sim-t2-type').value, val: document.getElementById('sim-t2-val').value };
+
+            // Generate points
+            let ptsBase = [], ptsT1 = [], ptsT2 = [];
+            for(let x=-10; x<=10; x+=0.2) {
+                let y = fBase(x, base);
+                if(y >= -15 && y <= 15) {
+                    let pb = {x, y};
+                    let p1 = transformPoint(pb, op1.type, op1.val);
+                    let p2 = transformPoint(p1, op2.type, op2.val);
+                    ptsBase.push(pb); ptsT1.push(p1); ptsT2.push(p2);
+                }
+            }
+
+            // Draw
+            ctx.clearRect(0,0,cW,cH);
+            drawGrid();
+            drawCurve(ptsBase, '#3b82f6', 2, true); // Blue dashed
+            drawCurve(ptsT1, '#10b981', 3, false); // Green
+            drawCurve(ptsT2, '#f43f5e', 4, false); // Rose
+
+            // Update Math Text
+            const alg = buildAlgebraStr(base, [op1, op2]);
+            document.getElementById('sim-eq-base').innerText = alg.eqBase;
+            document.getElementById('sim-eq-t1').innerText = alg.steps[0];
+            document.getElementById('sim-eq-t2').innerText = alg.steps[1];
+
+            // Update Commutative Status
+            const statusEl = document.getElementById('sim-status');
+            if(isCommutative(op1.type, op2.type)) {
+                statusEl.innerHTML = "✅ Pasangan ini KOMUTATIF (Hasil ditukar sama)";
+                statusEl.className = "mt-auto text-center font-bold p-2 rounded-lg border-2 text-sm transition-colors duration-300 bg-green-100 border-green-500 text-green-800";
+            } else {
+                statusEl.innerHTML = "❌ TIDAK KOMUTATIF (Hasil ditukar berbeda)";
+                statusEl.className = "mt-auto text-center font-bold p-2 rounded-lg border-2 text-sm transition-colors duration-300 bg-red-100 border-red-500 text-red-800";
+            }
+        }
+
+        function drawGrid() {
+            ctx.save(); ctx.translate(cW/2, cH/2);
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+            for(let i = -15; i <= 15; i++) {
+                ctx.beginPath(); ctx.moveTo(i*scale, -cH/2); ctx.lineTo(i*scale, cH/2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-cW/2, i*scale); ctx.lineTo(cW/2, i*scale); ctx.stroke();
+            }
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(-cW/2, 0); ctx.lineTo(cW/2, 0); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, -cH/2); ctx.lineTo(0, cH/2); ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawCurve(pts, color, width, dashed) {
+            if(!pts.length) return;
+            ctx.save(); ctx.translate(cW/2, cH/2); ctx.scale(1, -1);
+            ctx.strokeStyle = color; ctx.lineWidth = width;
+            if(dashed) ctx.setLineDash([5, 5]);
+            
+            ctx.beginPath();
+            let started = false;
+            for(let p of pts) {
+                let sx = p.x * scale, sy = p.y * scale;
+                if(!started) { ctx.moveTo(sx, sy); started = true; }
+                else { ctx.lineTo(sx, sy); }
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // --- GAMIFICATION LOGIC ---
+        const quizData = [
+            // PG - Dasar Kombinasi
+            { t: 'pg', q: "Jika grafik \\( f(x) \\) digeser 2 satuan ke kanan, kemudian dicerminkan terhadap sumbu X, persamaan akhirnya adalah...", o: ["\\( -f(x-2) \\)", "\\( f(-x+2) \\)", "\\( -f(x+2) \\)", "\\( f(-x)-2 \\)"], a: 0 },
+            { t: 'pg', q: "Pasangan transformasi berikut ini bersifat <b>komutatif</b> (urutan dibalik hasil sama), KECUALI...", o: ["Translasi Vertikal + Refleksi Sb Y", "Dilatasi Vertikal + Refleksi Sb X", "Translasi Horizontal + Dilatasi Horizontal", "Translasi Horizontal + Translasi Vertikal"], a: 2 },
+            { t: 'pg', q: "Titik P(1, 2) ditranslasikan oleh T(2, 3), lalu direfleksikan terhadap sumbu Y. Koordinat akhir P adalah...", o: ["(-3, 5)", "(3, -5)", "(-3, -5)", "(-5, 3)"], a: 0 }, // 1+2=3, 2+3=5. Cermin Y -> (-3, 5)
+            { t: 'pg', q: "Grafik parabola \\( y = x^2 \\) didilatasikan vertikal dengan k=2, lalu ditranslasi 1 satuan ke atas. Persamaan yang benar:", o: ["\\( y = 2x^2 + 2 \\)", "\\( y = 2x^2 + 1 \\)", "\\( y = (2x)^2 + 1 \\)", "\\( y = 2(x+1)^2 \\)"], a: 1 },
+            { t: 'pg', q: "Manakah yang benar tentang kombinasi Rotasi 90° dilanjutkan Rotasi 90° dengan pusat yang sama?", o: ["Sama dengan rotasi 0°", "Sama dengan translasi diagonal", "Sama dengan rotasi 180°", "Tidak bisa digabung"], a: 2 },
+            
+            // Isian
+            { t: 'isi', q: "Jika \\( f(x)=2x \\) digeser ke kiri 1 satuan, lalu digeser ke atas 3 satuan, persamaan jadinya \\( y = 2x + \\) {input}.", in: ['5'] }, // 2(x+1)+3 = 2x+2+3 = 2x+5
+            { t: 'isi', q: "Fungsi \\( y = x^2 \\) dicerminkan terhadap sumbu X menjadi kurva yang membuka ke arah {input}.", in: ['bawah'] },
+            { t: 'isi', q: "Agar sifat Translasi + Dilatasi menjadi komutatif, pusat dilatasi tidak boleh sembarangan, dan nilai pergeseran harus bernilai {input}.", in: ['0', 'nol'] },
+            { t: 'isi', q: "Transformasi yang mengubah ukuran objek menjadi lebih besar atau lebih kecil disebut {input}.", in: ['dilatasi'] },
+            { t: 'isi', q: "Koordinat bayangan (x,y) jika diputar 180 derajat adalah ({input}, -y).", in: ['-x'] },
+
+            // Jodohkan (Modified to PG for simpler UI in buzzer game, but worded as match)
+            { t: 'pg', q: "COCOKKAN: Notasi untuk 'Refleksi terhadap Sumbu X, lalu Translasi'", o: ["\\( T \\circ R_x \\)", "\\( R_x \\circ T \\)", "\\( T + R_x \\)", "\\( T(R_x) \\)"], a: 0 }, // T bundaran R_x artinya R_x dulu baru T
+            { t: 'pg', q: "COCOKKAN: Bayangan akhir garis \\( y=x \\) direfleksi Sumbu Y, lalu Refleksi Sumbu X.", o: ["\\( y = x \\)", "\\( y = -x \\)", "\\( x = y \\)", "Tidak berubah"], a: 0 }, // Y=x -> RefY(y=-x) -> RefX(-y=-x -> y=x)
+            { t: 'pg', q: "COCOKKAN: Translasi yang membatalkan translasi (3, -4)", o: ["(4, -3)", "(-3, 4)", "(3, 4)", "(-3, -4)"], a: 1 },
+            { t: 'isi', q: "Pencerminan berurutan terhadap dua garis sejajar sumbu Y sama dengan {input} horizontal.", in: ['translasi', 'pergeseran'] },
+            { t: 'pg', q: "Jika urutan transformasi ditukar dan menghasilkan fungsi yang berbeda, berarti pasangan transformasi itu bersifat...", o: ["Komutatif", "Asosiatif", "Tidak Komutatif", "Identitas"], a: 2 }
+        ];
+
+        let groups = [], curQ = 0;
+        const qSetup = document.getElementById('quiz-setup'), qActive = document.getElementById('quiz-active'), qResult = document.getElementById('quiz-result');
+        const qText = document.getElementById('quiz-question'), qArea = document.getElementById('quiz-interaction-area'), qFeed = document.getElementById('quiz-feedback'), qAward = document.getElementById('quiz-award-area');
+
+        function initQuiz() {
+            const count = parseInt(document.getElementById('group-count').value) || 4;
+            groups = Array.from({length: count}, (_, i) => ({ name: `Kelompok ${i+1}`, score: 0 }));
+            curQ = 0;
+            qSetup.classList.add('hidden'); qResult.classList.add('hidden');
+            qActive.classList.remove('hidden'); qActive.classList.add('flex');
+            updateScoreboard(); loadQ();
+        }
+
+        function updateScoreboard() {
+            const board = document.getElementById('mini-scoreboard');
+            board.innerHTML = groups.map(g => `<div class="bg-white/90 text-slate-900 font-bold px-3 py-1 rounded shadow-sm text-sm whitespace-nowrap">${g.name}: <span class="text-purple-700">${g.score}</span></div>`).join('');
+        }
+
+        function loadQ() {
+            qFeed.classList.add('hidden'); qAward.classList.add('hidden');
+            qArea.innerHTML = '';
+            let q = quizData[curQ];
+            document.getElementById('quiz-progress').innerText = `Soal ${curQ + 1} / 15`;
+            
+            if(q.t === 'isi') {
+                let html = q.q.replace('{input}', `<input type="text" id="quiz-in" class="border-b-2 border-purple-500 bg-purple-50 text-center font-bold outline-none w-24 text-purple-900 mx-1" autocomplete="off">`);
+                qText.innerHTML = html;
+                qArea.innerHTML = `<button onclick="checkIsi()" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg w-full transition shadow">Kunci Jawaban</button>`;
+            } else {
+                qText.innerHTML = q.q;
+                let opts = q.o.map((opt, i) => `<button onclick="checkPG(${i})" class="quiz-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-400 font-medium text-slate-800 transition shadow-sm mb-2 text-lg">${opt}</button>`).join('');
+                qArea.innerHTML = opts;
+            }
+            if (window.MathJax) MathJax.typesetPromise([qText, qArea]);
+        }
+
+        function checkPG(idx) {
+            const q = quizData[curQ];
+            const btns = document.querySelectorAll('.quiz-btn');
+            btns.forEach(b => { b.disabled = true; b.classList.remove('hover:bg-purple-50'); });
+            
+            if(idx === q.a) {
+                btns[idx].classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                showAward(true);
+            } else {
+                btns[idx].classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                btns[q.a].classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                showAward(false);
+            }
+        }
+
+        function checkIsi() {
+            const val = document.getElementById('quiz-in').value.trim().toLowerCase();
+            const q = quizData[curQ];
+            const correct = q.in.includes(val);
+            if(correct) {
+                document.getElementById('quiz-in').classList.add('bg-green-200', 'text-green-900');
+                showAward(true);
+            } else {
+                document.getElementById('quiz-in').classList.add('bg-red-200', 'text-red-900');
+                document.getElementById('quiz-in').value = `${val} (Salah, yg benar: ${q.in[0]})`;
+                showAward(false);
+            }
+        }
+
+        function showAward(isCorrect) {
+            qFeed.classList.remove('hidden');
+            if(isCorrect) {
+                qFeed.innerHTML = '✔️ Jawaban Benar!';
+                qFeed.className = 'p-3 mt-2 rounded-lg text-center font-bold bg-green-100 text-green-800 border-2 border-green-400 text-xl';
+                
+                const btnArea = document.getElementById('group-award-buttons');
+                btnArea.innerHTML = groups.map((g, i) => `<button onclick="givePoint(${i})" class="bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold py-2 px-4 rounded shadow">${g.name}</button>`).join('');
+                btnArea.innerHTML += `<button onclick="nextQ()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded shadow ml-2">Lewati</button>`;
+                qAward.classList.remove('hidden');
+            } else {
+                qFeed.innerHTML = '❌ Jawaban Salah!';
+                qFeed.className = 'p-3 mt-2 rounded-lg text-center font-bold bg-red-100 text-red-800 border-2 border-red-400 text-xl';
+                qAward.classList.add('hidden');
+                qFeed.innerHTML += `<button onclick="nextQ()" class="block mx-auto mt-3 bg-slate-800 text-white px-5 py-2 rounded text-sm">Lanjut Soal</button>`;
+            }
+        }
+
+        function givePoint(gIdx) {
+            groups[gIdx].score += 10;
+            updateScoreboard(); nextQ();
+        }
+
+        function nextQ() {
+            curQ++;
+            if(curQ < quizData.length) loadQ();
+            else showResult();
+        }
+
+        function createConfetti() {
+            const c = document.getElementById('confetti-container'); c.innerHTML='';
+            const cols = ['#fde047', '#a855f7', '#3b82f6', '#ef4444', '#10b981'];
+            for(let i=0; i<100; i++) {
+                let div = document.createElement('div');
+                div.className = 'absolute w-3 h-3 rounded-sm opacity-90';
+                div.style.background = cols[Math.floor(Math.random()*cols.length)];
+                div.style.left = Math.random()*100 + '%'; div.style.top = '-20px';
+                div.animate([
+                    { transform: 'translate3d(0,0,0) rotate(0)', opacity: 1 },
+                    { transform: `translate3d(${Math.random()*200-100}px, 800px, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+                ], { duration: Math.random()*2000+2000, delay: Math.random()*500, fill: 'forwards' });
+                c.appendChild(div);
+            }
+        }
+
+        function showResult() {
+            qActive.classList.add('hidden'); qActive.classList.remove('flex');
+            qResult.classList.remove('hidden');
+            groups.sort((a,b) => b.score - a.score);
+            
+            const lc = document.getElementById('leaderboard-container'); lc.innerHTML = '';
+            groups.forEach((g, i) => {
+                let rank = i===0 ? '👑 Juara 1' : (i===1 ? '🥈 Juara 2' : (i===2 ? '🥉 Juara 3' : `#${i+1}`));
+                let bg = i===0 ? 'bg-amber-300' : (i===1 ? 'bg-slate-300' : (i===2 ? 'bg-orange-300' : 'bg-white/10 text-white'));
+                let textCol = i<3 ? 'text-slate-900' : 'text-white';
+                lc.innerHTML += `<div class="flex justify-between items-center p-4 rounded-xl shadow border border-white/20 ${bg} ${textCol} text-lg font-bold">
+                    <span>${rank} - ${g.name}</span> <span class="text-2xl">${g.score}</span>
+                </div>`;
+            });
+            createConfetti();
+        }
+
+        function resetToSetup() { qResult.classList.add('hidden'); qSetup.classList.remove('hidden'); }
+    </script>
+</body>
+</html>

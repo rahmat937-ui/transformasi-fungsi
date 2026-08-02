@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refleksi Fungsi - Pembelajaran TERPADU</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+            svg: { fontCache: 'global' },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); /* Emerald to Navy */
+            color: #1e293b;
+            min-height: 100vh;
+            overflow: hidden; 
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100%;
+            max-width: 1040px;
+            height: calc(100vh - 130px); 
+            margin: 15px auto 0;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            padding: 40px;
+            min-height: 100%;
+            flex-direction: column;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terpadu-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(to right, #059669, #10b981);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* Nav Bar Layout */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            z-index: 50;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Running Text Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Toggle Switches */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10b981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #10b981;
+        }
+        .toggle-checkbox-red:checked { border-color: #ef4444; }
+        .toggle-checkbox-red:checked + .toggle-label { background-color: #ef4444; }
+        .toggle-checkbox-orange:checked { border-color: #f97316; }
+        .toggle-checkbox-orange:checked + .toggle-label { background-color: #f97316; }
+
+        .font-arabic { font-family: 'Amiri', serif; }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <div class="slide-container">
+        
+        <div id="slide-1" class="slide active items-center justify-center text-center">
+            <div class="terpadu-label">-</div>
+            <a href="https://freeimage.host/" target="_blank">
+                <img src="https://iili.io/CNjId6g.png" alt="Logo Sekolah" border="0" class="h-32 mb-4 object-contain">
+            </a>
+            <h1 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-2 leading-tight">
+                Refleksi Fungsi <br>
+                <span class="text-2xl md:text-3xl font-semibold text-emerald-600">(Pencerminan Grafik)</span>
+            </h1>
+            <div class="mb-6 space-y-1">
+                <p class="text-xl font-bold text-gray-700">SMA Islam Terpadu Al Ishlah</p>
+                <p class="text-lg text-gray-600">Oleh: Rahmat Djafar, S.Pd., Gr</p>
+            </div>
+            
+            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-lg max-w-3xl w-full text-left mt-2 shadow-sm">
+                <h3 class="text-lg font-bold text-emerald-900 mb-3">🎯 Tujuan Pembelajaran:</h3>
+                <ol class="list-decimal list-inside text-gray-700 space-y-2 font-medium">
+                    <li>Menjelaskan konsep refleksi fungsi terhadap sumbu X, sumbu Y, dan garis \( y = x \).</li>
+                    <li>Menentukan persamaan fungsi baru hasil dari suatu refleksi.</li>
+                    <li>Menggambar dan menganalisis grafik fungsi hasil refleksi.</li>
+                    <li>Menghubungkan konsep refleksi (pencerminan) dengan keseimbangan dan simetri dalam ciptaan Allah.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="slide-2" class="slide">
+            <div class="terpadu-label">🔍 TELAAH</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Sadari Masalahnya</h2>
+            
+            <div class="flex flex-col md:flex-row gap-6 mt-4 items-center">
+                <div class="w-full md:w-1/2 space-y-4">
+                    <p class="text-gray-700 text-lg">Perhatikan gambar arsitektur dan grafik di bawah ini. Apa yang kalian lihat?</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-gray-200 rounded-lg h-32 flex items-center justify-center overflow-hidden border border-gray-300">
+                            <!-- Placeholder image representing symmetry -->
+                            <img src="https://placehold.co/400x300/10b981/ffffff?text=Kubah+Simetris" alt="Symmetry" class="w-full h-full object-cover">
+                        </div>
+                        <div class="bg-gray-200 rounded-lg h-32 flex items-center justify-center overflow-hidden border border-gray-300">
+                            <img src="https://placehold.co/400x300/0f172a/ffffff?text=Cermin+Datar" alt="Mirror" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500 shadow-sm mt-4">
+                        <h4 class="font-bold text-blue-900 mb-2 text-lg">🤔 Pertanyaan Pemantik:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Mengapa bayangan di cermin terlihat terbalik?</li>
+                            <li>Apa hubungan fungsi \( f(x) = x^2 \) dan \( g(x) = -x^2 \)?</li>
+                            <li>Dimana letak "cermin" pada grafik di samping?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 bg-white rounded-xl shadow-inner p-2 border border-gray-200 h-80 relative">
+                    <canvas id="telaahChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-3" class="slide">
+            <div class="terpadu-label">🔬 EKSPLORASI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Cari Tahu, Buktikan Sendiri</h2>
+            <p class="text-gray-600 mb-4">Pilih fungsi dasar dan aktifkan cermin (refleksi). Amati perubahan grafiknya!</p>
+            
+            <div class="flex flex-col md:flex-row gap-6 h-full">
+                <!-- Controls -->
+                <div class="w-full md:w-1/3 space-y-5 bg-gray-50 p-5 rounded-xl border border-gray-200">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-2">Pilih Fungsi Dasar:</label>
+                        <select id="func-select" class="w-full p-2 border-2 border-emerald-500 rounded-lg bg-white font-medium text-emerald-900 outline-none">
+                            <option value="linear">f(x) = 2x + 1 (Linear)</option>
+                            <option value="quad1">f(x) = x² (Kuadrat Dasar)</option>
+                            <option value="quad2">f(x) = x² - 2x (Kuadrat)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-gray-200">
+                        <h4 class="font-bold text-gray-700">Aktifkan Refleksi:</h4>
+                        
+                        <!-- Toggle X -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-red-600 font-semibold">Sumbu X [ y = -f(x) ]</span>
+                            <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" id="toggle-x" class="toggle-checkbox toggle-checkbox-red absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                                <label for="toggle-x" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Y -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-emerald-600 font-semibold">Sumbu Y [ y = f(-x) ]</span>
+                            <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" id="toggle-y" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                                <label for="toggle-y" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                            </div>
+                        </div>
+
+                        <!-- Toggle y=x -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-orange-500 font-semibold">Garis y = x [ Invers ]</span>
+                            <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" id="toggle-yx" class="toggle-checkbox toggle-checkbox-orange absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                                <label for="toggle-yx" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="warning-invers" class="hidden mt-4 p-3 bg-red-50 border-l-4 border-red-500 text-sm text-red-800 rounded">
+                        ⚠️ <b>Perhatian:</b> Fungsi kuadrat bukan merupakan fungsi satu-satu (one-to-one), sehingga refleksi terhadap garis \(y=x\) <b>tidak menghasilkan sebuah fungsi</b> (melainkan hanya relasi).
+                    </div>
+                </div>
+                
+                <!-- Chart -->
+                <div class="w-full md:w-2/3 min-h-[300px] bg-white rounded-xl shadow-inner p-2 border border-gray-200 relative">
+                    <canvas id="eksplorasiChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide">
+            <div class="terpadu-label">📝 RUMUSKAN</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Simpulkan Konsepnya</h2>
+            <p class="text-gray-600 mb-4">Berdasarkan eksplorasi grafik, kita rumuskan aturan refleksi (pencerminan) fungsi:</p>
+            
+            <div class="overflow-x-auto rounded-lg shadow-sm border border-gray-200 mb-6">
+                <table class="min-w-full bg-white text-left text-sm text-gray-700">
+                    <thead class="bg-emerald-50 border-b border-emerald-200">
+                        <tr>
+                            <th class="px-6 py-4 font-bold text-emerald-900">Jenis Refleksi (Cermin)</th>
+                            <th class="px-6 py-4 font-bold text-emerald-900">Perubahan Koordinat</th>
+                            <th class="px-6 py-4 font-bold text-emerald-900">Persamaan Fungsi Baru</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-red-600">Terhadap Sumbu X</td>
+                            <td class="px-6 py-4 text-lg">\( (x, y) \rightarrow (x, -y) \)</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( y = -f(x) \)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-emerald-600">Terhadap Sumbu Y</td>
+                            <td class="px-6 py-4 text-lg">\( (x, y) \rightarrow (-x, y) \)</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( y = f(-x) \)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-orange-500">Terhadap Garis \( y = x \)</td>
+                            <td class="px-6 py-4 text-lg">\( (x, y) \rightarrow (y, x) \)</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( y = f^{-1}(x) \) <span class="text-xs font-normal text-gray-500">(Invers)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg shadow-sm">
+                <h4 class="font-bold text-indigo-900 mb-2">Contoh Konkret:</h4>
+                <p class="text-gray-700">Jika fungsi asal adalah \( f(x) = 3x - 2 \), maka:</p>
+                <ul class="list-disc list-inside mt-2 space-y-2 text-gray-800">
+                    <li>Refleksi <b>Sumbu X</b>: \( y = -(3x - 2) \Rightarrow \mathbf{y = -3x + 2} \)</li>
+                    <li>Refleksi <b>Sumbu Y</b>: \( y = 3(-x) - 2 \Rightarrow \mathbf{y = -3x - 2} \)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="slide-5" class="slide">
+            <div class="terpadu-label">💼 APLIKASI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Uji Kemampuanmu</h2>
+            
+            <div class="space-y-6 mt-4">
+                <!-- Kasus 1 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-emerald-400"></div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center gap-2">
+                        <span>🎨</span> Kasus 1: Desain Kaligrafi Simetris
+                    </h3>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                        Seorang seniman membuat pola simetris. Pola bagian KIRI dimodelkan dengan fungsi \( f(x) = -x^2 + 4 \) untuk rentang \( x \in [-2, 0] \). Tentukan persamaan fungsi untuk pola bagian KANAN agar desainnya simetris sempurna!
+                    </p>
+                    <button onclick="toggleAplikasi('sol-1')" class="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 font-semibold py-2 px-4 rounded text-sm transition">Lihat Solusi 1</button>
+                    
+                    <div id="sol-1" class="hidden mt-4 p-4 bg-gray-50 rounded border border-gray-200">
+                        <p class="text-gray-700">Pola Kiri dicerminkan ke Kanan berarti pencerminan terhadap <b>Sumbu Y</b>.</p>
+                        <p class="text-gray-700 mt-2">Rumus: \( y = f(-x) \)</p>
+                        <p class="text-gray-700 mt-1">Substitusi: \( y = -(-x)^2 + 4 \)</p>
+                        <p class="font-bold text-emerald-800 mt-2 text-lg">Hasil: \( y = -x^2 + 4 \)</p>
+                        <p class="text-sm text-gray-500 italic">(Catatan: Karena fungsi genap, grafiknya tetap sama setelah direfleksi thd sumbu Y).</p>
+                    </div>
+                </div>
+
+                <!-- Kasus 2 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-400"></div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Kasus 2: Analisis Aljabar</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                        Diberikan fungsi kuadrat \( f(x) = x^2 - 4x + 3 \). Tentukan persamaan fungsi hasil refleksi terhadap <b>Sumbu X</b>!
+                    </p>
+                    <button onclick="toggleAplikasi('sol-2')" class="bg-blue-100 text-blue-700 hover:bg-blue-200 font-semibold py-2 px-4 rounded text-sm transition">Lihat Solusi 2</button>
+                    
+                    <div id="sol-2" class="hidden mt-4 p-4 bg-gray-50 rounded border border-gray-200">
+                        <p class="text-gray-700">Refleksi terhadap <b>Sumbu X</b> mengubah tanda seluruh fungsi.</p>
+                        <p class="text-gray-700 mt-2">Rumus: \( y = -f(x) \)</p>
+                        <p class="text-gray-700 mt-1">Substitusi: \( y = -(x^2 - 4x + 3) \)</p>
+                        <p class="font-bold text-blue-800 mt-2 text-lg">Hasil: \( y = -x^2 + 4x - 3 \)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
+            <div class="terpadu-label">🎮 GAMIFIKASI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Rebutan Kelompok: Master Refleksi</h2>
+            
+            <div id="quiz-container" class="max-w-4xl mx-auto w-full mt-2 h-full flex flex-col">
+                
+                <!-- Setup Screen -->
+                <div id="quiz-setup" class="text-center p-8 bg-white rounded-xl shadow-sm border border-emerald-100 mt-8">
+                    <div class="text-6xl mb-4">🪞</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Persiapan Cerdas Cermat</h3>
+                    <p class="text-gray-600 mb-6">Siapkan kelompokmu! Siapa cepat dan tepat, dia yang dapat poin.</p>
+                    
+                    <div class="flex justify-center items-center gap-4 mb-8">
+                        <label class="font-bold text-emerald-900 text-lg">Jumlah Kelompok Bertanding:</label>
+                        <input type="number" id="group-count" min="2" max="10" value="4" class="border-2 border-emerald-300 rounded-lg p-2 text-center text-xl w-24 focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <button onclick="initQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                        Mulai Pertandingan
+                    </button>
+                </div>
+
+                <!-- Active Quiz Screen -->
+                <div id="quiz-active" class="hidden flex-col h-full">
+                    
+                    <!-- Scoreboard & Progress -->
+                    <div class="flex justify-between items-start mb-4 gap-4">
+                        <div class="bg-gray-100 px-4 py-2 rounded-lg border border-gray-200 shrink-0">
+                            <span id="quiz-progress" class="text-sm font-bold text-gray-600">Soal 1 / 15</span>
+                        </div>
+                        
+                        <!-- Mini Scoreboard -->
+                        <div class="flex-1 flex flex-wrap justify-end gap-2" id="mini-scoreboard">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Question Area -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-emerald-200 mb-4 relative overflow-hidden flex-1">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h4 id="quiz-question" class="text-xl font-bold text-gray-800 mb-6 leading-relaxed"></h4>
+                        
+                        <div id="quiz-interaction-area" class="w-full">
+                            <!-- Dynamic inputs/buttons -->
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback & Manual Next -->
+                    <div id="quiz-feedback" class="hidden p-3 rounded-lg text-center font-bold text-lg border-2 mb-4"></div>
+                    
+                    <!-- Award Points Area (Teacher Console) -->
+                    <div id="quiz-award-area" class="hidden bg-yellow-50 border border-yellow-200 p-4 rounded-lg text-center shadow-sm">
+                        <p class="font-bold text-yellow-800 mb-3 text-sm">🎖️ Jawaban Benar! Berikan poin (+10) ke kelompok yang menjawab benar duluan:</p>
+                        <div id="group-award-buttons" class="flex flex-wrap justify-center gap-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="quiz-result" class="hidden text-center p-8 bg-white rounded-xl shadow-md border border-emerald-100 mt-4 overflow-y-auto">
+                    <div class="text-6xl mb-4 animate-bounce">🏆</div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">Podium Juara</h3>
+                    <p class="text-gray-500 mb-6">Selamat kepada para Master Refleksi!</p>
+                    
+                    <div id="leaderboard-container" class="space-y-3 max-w-lg mx-auto mb-8">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button onclick="resetToSetup()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg">Mulai Permainan Baru</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="slide-7" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Ayo Bagikan Temuanmu</h2>
+            
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-5xl">🎤</div>
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (Dari LKPD)</h3>
+                        <p class="text-gray-700 mb-4 text-lg">
+                            Bandingkan hasil refleksi \( f(x) = x^2 - 2x - 3 \) terhadap <b>Sumbu X</b> dan <b>Sumbu Y</b>.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-red-50 p-4 rounded border border-red-100">
+                                <h4 class="font-bold text-red-800 mb-1">Pertanyaan 1:</h4>
+                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Puncak</b> parabola setelah direfleksi terhadap sumbu X?</p>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded border border-emerald-100">
+                                <h4 class="font-bold text-emerald-800 mb-1">Pertanyaan 2:</h4>
+                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Potong Sumbu Y</b> setelah direfleksi terhadap sumbu Y?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded border border-orange-100">
+                            <h4 class="font-bold text-orange-800 mb-1">Diskusi Lanjutan (HOTS):</h4>
+                            <p class="text-gray-700">Mengapa refleksi terhadap garis \( y=x \) sering disebut fungsi invers? Syarat apa agar invers dari sebuah grafik bisa disebut "Fungsi"?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 border-2 border-dashed border-emerald-300 rounded-xl p-6 bg-emerald-50/50">
+                <h4 class="text-center font-semibold text-emerald-700 mb-2 uppercase tracking-wide text-sm">Catatan Kesimpulan Guru</h4>
+                <div class="min-h-[60px] flex items-center justify-center text-emerald-600/70 italic text-center">
+                    (Ruang ini digunakan guru untuk menegaskan hasil diskusi bahwa translasi & refleksi tidak mengubah bentuk/ukuran kurva, namun posisi dan orientasinya berubah)
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-8" class="slide">
+            <div class="terpadu-label">🌍 DUNIAWI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Apa Manfaatnya Buatmu?</h2>
+            <p class="text-gray-600 mb-6">Konsep pencerminan dan simetri adalah dasar dari estetika dan keseimbangan di dunia nyata.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/1e293b/ffffff?text=Arsitektur+Masjid" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Arsitektur Bangunan</h3>
+                    <p class="text-sm text-gray-600 text-center">
+                        Desain kubah, menara, dan tata letak masjid hampir selalu menggunakan simetri cermin untuk menciptakan kesan megah, kokoh, dan tenang.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/047857/ffffff?text=Kaligrafi+Cermin" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Seni Kaligrafi Islam</h3>
+                    <p class="text-sm text-gray-600 text-center">
+                        Teknik *Muthanna* (kaligrafi cermin) sangat populer. Tulisan kanan dibalik persis ke kiri, memadukan seni teks dengan geometri matematika.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/991b1b/ffffff?text=Kain+Tenun" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Kriya & Tenun Nusantara</h3>
+                    <p class="text-sm text-gray-600 text-center">
+                        Motif batik dan tenun Gorontalo (Karawo) merancang polanya dari satu kuadran, lalu merefleksikannya berulang kali.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-slate-500">
+                <p class="text-gray-700 italic font-medium">"Menurutmu, mengapa mata manusia secara naluriah menyukai keindahan yang simetris? Apa hubungannya dengan fitrah keseimbangan yang ada dalam diri kita?"</p>
+            </div>
+        </div>
+
+        <div id="slide-9" class="slide">
+            <div class="terpadu-label">🕌 UKHROWI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Ilmu Ini untuk Allah</h2>
+            
+            <div class="flex flex-col items-center justify-center h-full space-y-6 mt-4">
+                
+                <div class="text-center max-w-4xl px-4">
+                    <h3 class="text-emerald-800 mb-4 font-arabic leading-loose" style="font-size: 2.2rem; line-height: 2;">
+                        وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلْمِيزَانَ (٧) أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ (٨)
+                    </h3>
+                    <p class="text-lg font-bold text-gray-800 mb-1">QS. Ar-Rahman (55): 7-8</p>
+                    <p class="text-gray-700 italic text-lg">"Dan Allah telah meninggikan langit dan Dia meletakkan neraca (keseimbangan). Supaya kamu jangan melampaui batas tentang neraca itu."</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm w-full max-w-3xl text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        Dalam fungsi refleksi, titik yang berada di jarak \( d \) dari cermin, bayangannya pasti berada tepat di jarak \( d \) di seberangnya. Tidak kurang, tidak lebih. Inilah wujud <b>keseimbangan (simetri) yang sempurna</b>.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-lg mt-3">
+                        Allah menciptakan alam semesta berpasang-pasangan dan dalam harmoni keseimbangan (Mizan). Konsep ini mengajarkan kita untuk <b>adil</b>, tidak berlebih-lebihan, dan menyeimbangkan kehidupan dunia & akhirat.
+                    </p>
+                </div>
+
+                <div class="w-full max-w-3xl bg-emerald-50 rounded-lg p-5 border border-emerald-200 text-center shadow-inner">
+                    <p class="text-emerald-700 text-sm font-bold mb-2 uppercase tracking-wider">Refleksi Jurnal Diri 📝</p>
+                    <p class="text-emerald-900 italic font-medium">"Tuliskan satu komitmenmu hari ini untuk menjaga keseimbangan antara waktu beribadah, belajar, bermain, dan istirahat!"</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-10" class="slide">
+            <div class="terpadu-label">📌 RINGKASAN</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-6 border-b-2 border-emerald-100 pb-2">Kesimpulan & Penutup</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2"><span>🪞</span> Kotak Ingatan Refleksi</h3>
+                    <ul class="space-y-4 text-gray-700 text-lg">
+                        <li class="flex items-center justify-between border-b border-gray-100 pb-2">
+                            <span>Sumbu X (Cermin Tidur)</span> <span class="font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded">\( y = -f(x) \)</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-gray-100 pb-2">
+                            <span>Sumbu Y (Cermin Tegak)</span> <span class="font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded">\( y = f(-x) \)</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Garis \( y = x \) (Diagonal)</span> <span class="font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded">\( y = f^{-1}(x) \)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="bg-gradient-to-br from-emerald-600 to-teal-800 p-6 rounded-xl text-white shadow-lg">
+                        <h3 class="text-xl font-bold mb-2 text-emerald-100">Pertemuan Berikutnya:</h3>
+                        <p class="text-white/90 text-lg">
+                            Bersiaplah! Kita akan mempelajari <b>Dilatasi Fungsi</b>. Apa yang terjadi jika ukuran grafik kita perbesar (stretch) atau perkecil (compress)?
+                        </p>
+                    </div>
+                    
+                    <div class="text-center p-4">
+                        <p class="text-xl font-bold text-gray-800 mb-2">"Seimbangkan hatimu, seimbangkan pemikiranmu."</p>
+                        <p class="text-gray-500 font-medium">Alhamdulillahirabbil'alamin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation & Information Bar (Bottom) -->
+    <div class="nav-bar !h-auto pb-2 pt-1 px-4 md:px-8">
+        
+        <!-- TOP ROW: Ticker and Timers -->
+        <div class="w-full relative h-10 flex items-center justify-end mb-2">
+            
+            <!-- Running Text Ticker (Glides under the timer panel) -->
+            <div class="absolute left-0 right-[220px] h-full overflow-hidden flex items-center bg-transparent z-10">
+                <div class="animate-marquee font-medium flex items-center gap-6 text-sm text-emerald-200">
+                    <span>📘 <b>Mata Pelajaran:</b> Matematika</span>
+                    <span class="text-emerald-400">•</span>
+                    <span>📐 <b>Materi:</b> Refleksi Fungsi (Pencerminan Grafik)</span>
+                    <span class="text-emerald-400">•</span>
+                    <span>🏫 <b>Kelas:</b> XI SMA</span>
+                    <span class="text-emerald-400">•</span>
+                    <span>🏫 <b>Sekolah:</b> SMA Islam Terpadu Al Ishlah</span>
+                    <span class="text-emerald-400">•</span>
+                    <span>👨‍🏫 <b>Guru Pengajar:</b> Rahmat Djafar, S.Pd., Gr</span>
+                    <span class="text-emerald-400">•</span>
+                    <span>🎯 <b>Modul:</b> Transformasi Fungsi (Pertemuan 2)</span>
+                </div>
+            </div>
+
+            <!-- Timer Panel (Bottom Right, Above Ticker) -->
+            <div class="relative z-20 flex items-center gap-3 bg-slate-900 border border-emerald-500/50 px-4 py-1.5 rounded-lg shadow-lg">
+                <div class="flex items-center gap-1.5 border-r border-slate-600 pr-3">
+                    <span class="text-slate-300 text-xs font-medium uppercase tracking-wider">Slide</span>
+                    <span id="slide-timer" class="font-bold text-yellow-400 font-mono text-base">00:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-slate-300 text-xs font-medium uppercase tracking-wider">Total</span>
+                    <span id="global-timer" class="font-bold text-emerald-400 font-mono text-base">120:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ROW: Navigation Buttons & Indicator -->
+        <div class="w-full flex justify-between items-center px-1 py-0.5">
+            
+            <!-- KOTAK PEMBUNGKUS BARU -->
+            <div class="flex items-center gap-2">
+                <!-- Tombol Baru ke index.html -->
+                <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors shadow-md flex items-center gap-1">
+                    &#8962; Menu Utama
+                </a>
+                
+                <!-- Tombol Sebelumnya Bawaan File -->
+                <button onclick="prevSlide()" id="btn-prev" class="bg-white/10 hover:bg-white/20 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                    &#8592; Sebelumnya
+                </button>
+            </div>
+            
+            <div class="text-white/90 text-sm font-semibold tracking-wide" id="slide-indicator">
+                Slide 1 dari 10
+            </div>
+            
+            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                Selanjutnya &#8594;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- TIMER LOGIC ---
+        let globalTimeMax = 120 * 60; // 120 minutes in seconds
+        let globalTimeLeft = globalTimeMax;
+        
+        // Alokasi waktu (menit) untuk masing-masing slide (Total 115 menit)
+        const slideAllocations = [5, 10, 15, 15, 15, 30, 10, 5, 5, 5]; 
+        let slideTimeLeft = 0;
+        let timerInterval = null;
+
+        function formatTime(seconds) {
+            const isNegative = seconds < 0;
+            const absSec = Math.abs(seconds);
+            const m = Math.floor(absSec / 60).toString().padStart(2, '0');
+            const s = (absSec % 60).toString().padStart(2, '0');
+            return `${isNegative ? '-' : ''}${m}:${s}`;
+        }
+
+        function updateTimers() {
+            globalTimeLeft--;
+            slideTimeLeft--;
+            
+            const gTimerEl = document.getElementById('global-timer');
+            const sTimerEl = document.getElementById('slide-timer');
+
+            gTimerEl.innerText = formatTime(globalTimeLeft);
+            sTimerEl.innerText = formatTime(slideTimeLeft);
+
+            // Warning colors for Slide Timer
+            if (slideTimeLeft < 0) {
+                sTimerEl.classList.remove('text-yellow-400');
+                sTimerEl.classList.add('text-red-500', 'animate-pulse');
+            } else {
+                sTimerEl.classList.add('text-yellow-400');
+                sTimerEl.classList.remove('text-red-500', 'animate-pulse');
+            }
+
+            // Warning colors for Global Timer
+            if (globalTimeLeft < 0) {
+                gTimerEl.classList.remove('text-emerald-400');
+                gTimerEl.classList.add('text-red-500');
+            }
+        }
+
+        function resetSlideTimer(slideIndex) {
+            slideTimeLeft = slideAllocations[slideIndex - 1] * 60;
+            document.getElementById('slide-timer').innerText = formatTime(slideTimeLeft);
+        }
+
+        function startTimers() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimers, 1000);
+        }
+
+        // --- SLIDE NAVIGATION ---
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function updateNav() {
+            document.getElementById('slide-indicator').innerText = `Slide ${currentSlide} dari ${totalSlides}`;
+            document.getElementById('btn-prev').disabled = currentSlide === 1;
+            document.getElementById('btn-next').disabled = currentSlide === totalSlides;
+            
+            resetSlideTimer(currentSlide);
+
+            // Re-render math if active
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err.message));
+            }
+
+            // Handle Chart resizing fix on display block change
+            if(currentSlide === 3 && eksplorasiChart) {
+                setTimeout(() => eksplorasiChart.resize(), 100);
+            }
+        }
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${n}`).classList.add('active');
+            updateNav();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        updateNav();
+        startTimers();
+
+        // --- SLIDE 5 (APLIKASI) TOGGLE ---
+        function toggleAplikasi(id) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                event.target.innerText = "Sembunyikan Solusi";
+            } else {
+                el.classList.add('hidden');
+                event.target.innerText = "Lihat Solusi";
+            }
+        }
+
+        // --- CHART HELPER FUNCTIONS ---
+        // We use Scatter charts for reflections because inverse (y=x) can create non-functions (multiple Ys for one X)
+        
+        function generateData(type) {
+            let data = [];
+            for (let x = -6; x <= 6; x += 0.1) {
+                let y;
+                if(type === 'linear') y = 2*x + 1;
+                else if(type === 'quad1') y = x*x;
+                else if(type === 'quad2') y = x*x - 2*x;
+                data.push({x: parseFloat(x.toFixed(2)), y: parseFloat(y.toFixed(2))});
+            }
+            return data;
+        }
+
+        function reflectX(data) { return data.map(pt => ({x: pt.x, y: -pt.y})); }
+        function reflectY(data) { return data.map(pt => ({x: -pt.x, y: pt.y})); }
+        function reflectYX(data) { return data.map(pt => ({x: pt.y, y: pt.x})); }
+
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { 
+                    type: 'linear', position: 'center', min: -8, max: 8,
+                    grid: { color: (ctx) => ctx.tick.value === 0 ? '#1e293b' : '#e2e8f0', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 }
+                },
+                y: { 
+                    type: 'linear', position: 'center', min: -8, max: 8,
+                    grid: { color: (ctx) => ctx.tick.value === 0 ? '#1e293b' : '#e2e8f0', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 }
+                }
+            },
+            plugins: { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } } },
+            elements: { point: { radius: 0 } },
+            animation: { duration: 400 }
+        };
+
+        // --- SLIDE 2: TELAAH CHART ---
+        const ctxTelaah = document.getElementById('telaahChart').getContext('2d');
+        new Chart(ctxTelaah, {
+            type: 'scatter',
+            data: {
+                datasets: [
+                    { label: 'f(x) = x²', data: generateData('quad1'), borderColor: '#2563eb', backgroundColor: '#2563eb', showLine: true, borderWidth: 3 },
+                    { label: 'g(x) = -x²', data: reflectX(generateData('quad1')), borderColor: '#dc2626', backgroundColor: '#dc2626', showLine: true, borderWidth: 3, borderDash: [5, 5] }
+                ]
+            },
+            options: commonChartOptions
+        });
+
+        // --- SLIDE 3: EKSPLORASI CHART ---
+        const ctxEksplorasi = document.getElementById('eksplorasiChart').getContext('2d');
+        
+        let eksplorasiChart = new Chart(ctxEksplorasi, {
+            type: 'scatter',
+            data: {
+                datasets: [
+                    { id: 'base', label: 'Fungsi Asli f(x)', data: [], borderColor: '#1e40af', showLine: true, borderWidth: 4 },
+                    { id: 'refX', label: 'Refleksi Sumbu X', data: [], borderColor: '#ef4444', showLine: true, borderWidth: 2, hidden: true },
+                    { id: 'refY', label: 'Refleksi Sumbu Y', data: [], borderColor: '#10b981', showLine: true, borderWidth: 2, hidden: true },
+                    { id: 'refYX', label: 'Refleksi Garis y=x', data: [], borderColor: '#f97316', showLine: true, borderWidth: 2, hidden: true },
+                    { id: 'lineYX', label: 'Cermin y = x', data: [{x:-10,y:-10}, {x:10,y:10}], borderColor: '#94a3b8', borderDash: [5,5], showLine: true, borderWidth: 1 }
+                ]
+            },
+            options: commonChartOptions
+        });
+
+        const funcSelect = document.getElementById('func-select');
+        const toggleX = document.getElementById('toggle-x');
+        const toggleY = document.getElementById('toggle-y');
+        const toggleYX = document.getElementById('toggle-yx');
+        const warningInvers = document.getElementById('warning-invers');
+
+        function updateEksplorasiChart() {
+            const funcType = funcSelect.value;
+            const baseData = generateData(funcType);
+            
+            // Show/Hide Warning if y=x is checked for Quadratic
+            if(toggleYX.checked && (funcType === 'quad1' || funcType === 'quad2')) {
+                warningInvers.classList.remove('hidden');
+            } else {
+                warningInvers.classList.add('hidden');
+            }
+
+            eksplorasiChart.data.datasets[0].data = baseData; // Base
+            eksplorasiChart.data.datasets[1].data = reflectX(baseData); // Ref X
+            eksplorasiChart.data.datasets[2].data = reflectY(baseData); // Ref Y
+            eksplorasiChart.data.datasets[3].data = reflectYX(baseData); // Ref y=x
+
+            eksplorasiChart.data.datasets[1].hidden = !toggleX.checked;
+            eksplorasiChart.data.datasets[2].hidden = !toggleY.checked;
+            eksplorasiChart.data.datasets[3].hidden = !toggleYX.checked;
+
+            eksplorasiChart.update();
+        }
+
+        funcSelect.addEventListener('change', updateEksplorasiChart);
+        toggleX.addEventListener('change', updateEksplorasiChart);
+        toggleY.addEventListener('change', updateEksplorasiChart);
+        toggleYX.addEventListener('change', updateEksplorasiChart);
+        
+        // Init chart with default values
+        updateEksplorasiChart();
+
+        // --- STREAMING_CHUNK:Quiz Gamifikasi Logic ---
+        const quizData = [
+            { type: 'pg', q: "Titik A(3, 4) direfleksikan terhadap sumbu X. Koordinat bayangannya adalah...", opts: ["(3, 4)", "(-3, 4)", "(3, -4)", "(-3, -4)"], ans: 2 },
+            { type: 'pg', q: "Jika grafik fungsi \\( f(x) = 2x - 5 \\) dicerminkan terhadap sumbu Y, persamaan bayangannya adalah...", opts: ["\\( y = 2x + 5 \\)", "\\( y = -2x - 5 \\)", "\\( y = -2x + 5 \\)", "\\( y = 2x - 5 \\)"], ans: 1 },
+            { type: 'pg', q: "Fungsi \\( y = x^2 \\) dicerminkan terhadap sumbu X. Persamaan barunya adalah...", opts: ["\\( y = x^2 \\)", "\\( y = -x^2 \\)", "\\( x = y^2 \\)", "\\( x = -y^2 \\)"], ans: 1 },
+            { type: 'pg', q: "Refleksi terhadap garis \\( y = x \\) secara aljabar bermakna mencari...", opts: ["Fungsi Kuadrat", "Fungsi Eksponen", "Fungsi Komposisi", "Fungsi Invers"], ans: 3 },
+            { type: 'pg', q: "Sebuah garis dicerminkan terhadap sumbu Y menghasilkan \\( y = 3x + 2 \\). Persamaan garis asalnya adalah...", opts: ["\\( y = -3x + 2 \\)", "\\( y = 3x - 2 \\)", "\\( y = -3x - 2 \\)", "\\( y = 3x + 2 \\)"], ans: 0 },
+            
+            { type: 'isian', q: "Lengkapi: Refleksi fungsi terhadap sumbu X mengubah tanda seluruh nilai {input}. (Isi dengan 'x' atau 'y')", inputs: ['y'] },
+            { type: 'isian', q: "Titik (5, -2) jika direfleksikan terhadap garis \\( y = x \\) bayangannya akan berada pada kuadran ke-{input}. (Isi dengan angka 1/2/3/4)", inputs: ['2'] },
+            
+            { type: 'jodohkan', q: "Cocokkan bentuk fungsi hasil refleksi dari asal \\( f(x) \\):", pairs: [
+                { left: "\\( y = -f(x) \\)", rightAns: "Sumbu X", opts: ["Sumbu X", "Sumbu Y", "Garis y=x"] },
+                { left: "\\( y = f(-x) \\)", rightAns: "Sumbu Y", opts: ["Sumbu X", "Sumbu Y", "Garis y=x"] },
+                { left: "\\( y = f^{-1}(x) \\)", rightAns: "Garis y=x", opts: ["Sumbu X", "Sumbu Y", "Garis y=x"] }
+            ]},
+            
+            { type: 'pg', q: "Grafik \\( y = 2^x \\) direfleksikan terhadap sumbu Y. Grafik hasilnya identik dengan fungsi...", opts: ["\\( y = -2^x \\)", "\\( y = (1/2)^x \\)", "\\( y = 2x \\)", "\\( y = x^2 \\)"], ans: 1 },
+            { type: 'pg', q: "Parabola \\( y = x^2 - 4x + 3 \\) direfleksi terhadap sumbu X. Titik puncak grafik hasil refleksi adalah...", opts: ["(2, -1)", "(2, 1)", "(-2, 1)", "(-2, -1)"], ans: 1 },
+            { type: 'pg', q: "Bayangan kurva \\( y = x^2 - 1 \\) setelah direfleksi terhadap garis \\( y = x \\) berbentuk...", opts: ["Garis lurus", "Parabola terbuka ke atas", "Parabola terbuka ke kanan", "Lingkaran"], ans: 2 },
+            
+            { type: 'jodohkan', q: "Pasangkan titik asal dengan bayangannya jika dicerminkan terhadap sumbu X:", pairs: [
+                { left: "(2, 5)", rightAns: "(2, -5)", opts: ["(2, -5)", "(-2, 5)", "(5, 2)"] },
+                { left: "(-1, -3)", rightAns: "(-1, 3)", opts: ["(-1, 3)", "(1, -3)", "(-3, -1)"] }
+            ]},
+            
+            { type: 'isian', q: "Fungsi konstan \\( y = 4 \\) direfleksikan terhadap sumbu Y. Persamaan barunya tetap \\( y = \\) {input}.", inputs: ['4'] },
+            { type: 'isian', q: "Jika titik potong sumbu Y suatu fungsi adalah (0, 7), setelah direfleksi terhadap sumbu X, titik potong sumbu Y nya menjadi (0, {input}).", inputs: ['-7'] },
+            
+            { type: 'pg', q: "Sebuah perusahaan memiliki kurva penawaran \\( P = 2Q + 5 \\). Jika karena suatu kebijakan grafiknya tercermin terhadap sumbu P (sumbu Y), apa implikasi matematisnya?", opts: ["Slope menjadi negatif (-2)", "Intersep P menjadi negatif (-5)", "P menjadi Q", "Tidak ada yang berubah"], ans: 0 }
+        ];
+
+        let groups = [];
+        let currentQ = 0;
+        
+        const quizSetup = document.getElementById('quiz-setup');
+        const quizActive = document.getElementById('quiz-active');
+        const quizResult = document.getElementById('quiz-result');
+        const qText = document.getElementById('quiz-question');
+        const qArea = document.getElementById('quiz-interaction-area');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const awardArea = document.getElementById('quiz-award-area');
+        const groupAwardBtns = document.getElementById('group-award-buttons');
+        const miniScoreboard = document.getElementById('mini-scoreboard');
+        const progText = document.getElementById('quiz-progress');
+
+        function initQuiz() {
+            const count = parseInt(document.getElementById('group-count').value) || 4;
+            groups = [];
+            for (let i = 1; i <= count; i++) {
+                groups.push({ name: `Kelompok ${i}`, score: 0 });
+            }
+            
+            currentQ = 0;
+            quizSetup.classList.add('hidden');
+            quizResult.classList.add('hidden');
+            quizActive.classList.remove('hidden');
+            quizActive.classList.add('flex');
+            
+            buildMiniScoreboard();
+            loadQuestion();
+        }
+
+        function buildMiniScoreboard() {
+            miniScoreboard.innerHTML = '';
+            groups.forEach(g => {
+                const el = document.createElement('div');
+                el.className = 'text-xs font-bold bg-emerald-50 text-emerald-900 px-3 py-1.5 rounded border border-emerald-200 shadow-sm';
+                el.innerText = `${g.name}: ${g.score}`;
+                miniScoreboard.appendChild(el);
+            });
+        }
+
+        function loadQuestion() {
+            qFeedback.classList.add('hidden');
+            awardArea.classList.add('hidden');
+            qArea.innerHTML = '';
+            
+            let q = quizData[currentQ];
+            progText.innerText = `Soal ${currentQ + 1} / ${quizData.length}`;
+            
+            if (q.type === 'isian') {
+                let parts = q.q.split('{input}');
+                let html = parts[0];
+                for(let i=1; i<parts.length; i++) {
+                    html += `<input type="text" id="input-isian-${i-1}" class="w-16 border-b-2 border-emerald-500 bg-emerald-50 text-center font-bold outline-none mx-1 text-emerald-900" autocomplete="off">`;
+                    html += parts[i];
+                }
+                qText.innerHTML = html;
+                
+                const btnCheck = document.createElement('button');
+                btnCheck.className = 'mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg w-full transition';
+                btnCheck.innerText = 'Verifikasi Jawaban Kelompok';
+                btnCheck.onclick = () => checkIsian(q.inputs);
+                qArea.appendChild(btnCheck);
+                
+            } else {
+                qText.innerHTML = q.q;
+            }
+
+            if (q.type === 'pg') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+                q.opts.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-pg-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-400 font-medium text-gray-800 transition-colors';
+                    btn.innerHTML = opt;
+                    btn.onclick = () => checkPG(index, q.ans, btn);
+                    grid.appendChild(btn);
+                });
+                qArea.appendChild(grid);
+            } 
+            else if (q.type === 'jodohkan') {
+                const list = document.createElement('div');
+                list.className = 'space-y-3';
+                q.pairs.forEach((pair, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between bg-gray-50 p-3 rounded-lg border border-gray-200';
+                    
+                    const leftSide = document.createElement('div');
+                    leftSide.className = 'font-semibold text-lg text-emerald-900';
+                    leftSide.innerHTML = pair.left;
+                    
+                    const select = document.createElement('select');
+                    select.id = `select-jodoh-${index}`;
+                    select.className = 'border-2 border-emerald-300 rounded p-2 focus:outline-none focus:border-emerald-500 font-medium bg-white';
+                    
+                    let optsHTML = '<option value="">-- Pilih --</option>';
+                    pair.opts.forEach(o => { optsHTML += `<option value="${o}">${o}</option>`; });
+                    select.innerHTML = optsHTML;
+                    
+                    row.appendChild(leftSide);
+                    row.appendChild(select);
+                    list.appendChild(row);
+                });
+                qArea.appendChild(list);
+                
+                const btnCheck = document.createElement('button');
+                btnCheck.className = 'mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg w-full transition';
+                btnCheck.innerText = 'Verifikasi Pasangan';
+                btnCheck.onclick = () => checkJodohkan(q.pairs);
+                qArea.appendChild(btnCheck);
+            }
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise([qText, qArea]).catch(err => console.log(err.message));
+            }
+        }
+
+        // --- ANSWER VERIFICATION ---
+        function checkPG(selectedIndex, correctIndex, btnElement) {
+            const allBtns = qArea.querySelectorAll('.quiz-pg-btn');
+            allBtns.forEach(b => { b.disabled = true; b.classList.remove('hover:bg-emerald-50', 'hover:border-emerald-400'); });
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                showCorrectAndAward();
+            } else {
+                btnElement.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                allBtns[correctIndex].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                showWrong();
+            }
+        }
+
+        function checkIsian(correctInputs) {
+            let allCorrect = true;
+            for(let i=0; i<correctInputs.length; i++){
+                const inputEl = document.getElementById(`input-isian-${i}`);
+                if (inputEl.value.trim().toLowerCase() !== correctInputs[i].toLowerCase()) {
+                    allCorrect = false;
+                    inputEl.classList.add('bg-red-200');
+                } else {
+                    inputEl.classList.remove('bg-red-200');
+                    inputEl.classList.add('bg-emerald-200');
+                }
+            }
+            if (allCorrect) showCorrectAndAward();
+            else showWrong();
+        }
+
+        function checkJodohkan(pairs) {
+            let allCorrect = true;
+            for(let i=0; i<pairs.length; i++){
+                const selectEl = document.getElementById(`select-jodoh-${i}`);
+                if (selectEl.value !== pairs[i].rightAns) {
+                    allCorrect = false;
+                    selectEl.classList.add('bg-red-100', 'border-red-500');
+                } else {
+                    selectEl.classList.remove('bg-red-100', 'border-red-500');
+                    selectEl.classList.add('bg-emerald-100', 'border-emerald-500');
+                }
+            }
+            if (allCorrect) showCorrectAndAward();
+            else showWrong();
+        }
+
+        // --- FEEDBACK & SCORE ALLOCATION ---
+        function showCorrectAndAward() {
+            qFeedback.classList.remove('hidden');
+            qFeedback.innerHTML = '✔️ Tepat Sekali!';
+            qFeedback.className = 'p-3 mt-4 rounded-lg text-center font-bold text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-400';
+            
+            groupAwardBtns.innerHTML = '';
+            groups.forEach((g, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-1.5 px-3 rounded text-sm shadow';
+                btn.innerText = g.name;
+                btn.onclick = () => awardPoints(idx);
+                groupAwardBtns.appendChild(btn);
+            });
+            
+            const btnSkip = document.createElement('button');
+            btnSkip.className = 'bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-1.5 px-3 rounded text-sm shadow ml-2';
+            btnSkip.innerText = 'Lanjut (Tanpa Poin)';
+            btnSkip.onclick = () => nextQuestion();
+            groupAwardBtns.appendChild(btnSkip);
+
+            awardArea.classList.remove('hidden');
+        }
+
+        function showWrong() {
+            qFeedback.classList.remove('hidden');
+            qFeedback.innerHTML = '❌ Masih Kurang Tepat!';
+            qFeedback.className = 'p-3 mt-4 rounded-lg text-center font-bold text-lg bg-red-100 text-red-800 border-2 border-red-400';
+            
+            awardArea.classList.add('hidden');
+            
+            if(!document.getElementById('btn-force-next')) {
+                const btnSkip = document.createElement('button');
+                btnSkip.id = 'btn-force-next';
+                btnSkip.className = 'block mx-auto mt-3 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-5 rounded-lg text-sm';
+                btnSkip.innerText = 'Lanjut ke Soal Berikutnya';
+                btnSkip.onclick = () => nextQuestion();
+                qFeedback.appendChild(btnSkip);
+            }
+        }
+
+        function awardPoints(groupIndex) {
+            groups[groupIndex].score += 10;
+            buildMiniScoreboard();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                showLeaderboard();
+            }
+        }
+
+        function showLeaderboard() {
+            quizActive.classList.add('hidden');
+            quizActive.classList.remove('flex');
+            quizResult.classList.remove('hidden');
+            
+            groups.sort((a, b) => b.score - a.score);
+            
+            const container = document.getElementById('leaderboard-container');
+            container.innerHTML = '';
+            
+            const colors = ['bg-yellow-300', 'bg-gray-300', 'bg-orange-300', 'bg-emerald-100']; 
+            
+            groups.forEach((g, idx) => {
+                const bar = document.createElement('div');
+                let colorClass = colors[idx] || 'bg-gray-50';
+                let rankStr = idx === 0 ? '👑 Juara 1' : (idx === 1 ? '🥈 Juara 2' : (idx === 2 ? '🥉 Juara 3' : `#${idx+1}`));
+                
+                bar.className = `flex justify-between items-center p-4 rounded-xl shadow-sm border border-gray-200 ${colorClass}`;
+                bar.innerHTML = `
+                    <span class="font-bold text-lg text-gray-900">${rankStr} - ${g.name}</span>
+                    <span class="font-black text-2xl text-emerald-900">${g.score} Poin</span>
+                `;
+                container.appendChild(bar);
+            });
+        }
+
+        function resetToSetup() {
+            quizResult.classList.add('hidden');
+            quizSetup.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

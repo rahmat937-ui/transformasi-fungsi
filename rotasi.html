@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotasi Fungsi - Pembelajaran TERPADU</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+            svg: { fontCache: 'global' },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Tema ruang angkasa / perputaran: Biru gelap ke Ungu tua */
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%); 
+            color: #1e293b;
+            min-height: 100vh;
+            overflow: hidden; 
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100%;
+            max-width: 1080px;
+            height: calc(100vh - 120px); 
+            margin: 10px auto 0;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            padding: 40px;
+            min-height: 100%;
+            flex-direction: column;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .terpadu-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* Nav Bar Layout Khusus */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            z-index: 50;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Running Text Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 35s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px;}
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .font-arabic { font-family: 'Amiri', serif; }
+
+        /* Rotasi Animation Utilities */
+        .spin-slow { animation: spin 10s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <div class="slide-container">
+        
+        <!-- Slide 1: Pembukaan -->
+        <div id="slide-1" class="slide active items-center justify-center text-center">
+            <div class="terpadu-label">-</div>
+            <a href="https://freeimage.host/" target="_blank">
+                <img src="https://iili.io/CNjId6g.png" alt="Logo Sekolah" border="0" class="h-32 mb-4 object-contain">
+            </a>
+            <h1 class="text-4xl md:text-5xl font-bold text-indigo-900 mb-2 leading-tight">
+                Rotasi Fungsi <br>
+                <span class="text-2xl md:text-3xl font-semibold text-blue-600">(Pemutaran Grafik)</span>
+            </h1>
+            <div class="mb-6 space-y-1">
+                <p class="text-xl font-bold text-gray-700">SMA Islam Terpadu Al Ishlah</p>
+                <p class="text-lg text-gray-600">Oleh: Rahmat Djafar, S.Pd., Gr</p>
+            </div>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg max-w-3xl w-full text-left mt-2 shadow-sm">
+                <h3 class="text-lg font-bold text-indigo-900 mb-3">🎯 Tujuan Pembelajaran:</h3>
+                <ol class="list-decimal list-inside text-gray-700 space-y-2 font-medium">
+                    <li>Menjelaskan konsep rotasi titik pada bidang kartesius terhadap titik asal (0,0).</li>
+                    <li>Menentukan bayangan titik dan grafik fungsi setelah rotasi 90°, 180°, dan 270°.</li>
+                    <li>Membedakan hasil rotasi yang masih berupa fungsi dan yang bukan fungsi.</li>
+                    <li>Mengaitkan konsep rotasi dengan perputaran alam semesta sebagai tanda kebesaran Allah.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="slide-2" class="slide">
+            <div class="terpadu-label">🔍 TELAAH</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Sadari Masalahnya</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 mt-4">
+                <div class="bg-gray-100 rounded-lg h-32 overflow-hidden flex items-center justify-center relative">
+                    <img src="https://placehold.co/200x200/1e293b/ffffff?text=Jam" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center text-4xl spin-slow">🕒</div>
+                </div>
+                <div class="bg-gray-100 rounded-lg h-32 overflow-hidden flex items-center justify-center relative">
+                    <img src="https://placehold.co/200x200/334155/ffffff?text=Bumi" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center text-4xl spin-slow" style="animation-duration: 15s;">🌍</div>
+                </div>
+                <div class="bg-gray-100 rounded-lg h-32 overflow-hidden flex items-center justify-center relative">
+                    <img src="https://placehold.co/200x200/475569/ffffff?text=Roda" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center text-4xl spin-slow" style="animation-duration: 5s;">⚙️</div>
+                </div>
+                <div class="bg-gray-100 rounded-lg h-32 overflow-hidden flex items-center justify-center relative">
+                    <img src="https://placehold.co/200x200/64748b/ffffff?text=Kubah" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center text-4xl">🕌</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+                <div class="w-full md:w-1/2 space-y-4">
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        Perhatikan benda-benda di atas. Semuanya memiliki pusat putaran. Dalam matematika, kita memutar titik atau grafik dengan pusat tertentu, biasanya titik asal (0,0).
+                    </p>
+                    <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500 shadow-sm">
+                        <h4 class="font-bold text-amber-900 mb-2 text-lg">🤔 Pertanyaan Pemantik:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>Jika grafik \( f(x) = x^2 \) diputar 90° searah jarum jam, apa yang terjadi pada posisinya?</li>
+                            <li>Apakah kurva hasil putaran tersebut <b>masih bisa disebut sebagai fungsi</b>? Mengapa?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 bg-white rounded-xl shadow border border-gray-200 p-4 text-center">
+                    <img src="https://placehold.co/500x300/f8fafc/1e293b?text=Grafik+f(x)%3Dx%C2%B2+%5Cn+vs+%5Cn+Rotasi+90%C2%B0" alt="Grafik Telaah" class="w-full h-auto rounded border border-gray-300 mb-2">
+                    <p class="text-sm text-gray-500">Ilustrasi kurva parabola sebelum dan sesudah diputar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-3" class="slide">
+            <div class="terpadu-label">🔬 EKSPLORASI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Cari Tahu, Buktikan Sendiri</h2>
+            <p class="text-gray-600 mb-4">Pilih fungsi, lalu klik tombol rotasi. Amati pergerakan titik dan perhatikan koordinat akhirnya!</p>
+            
+            <div class="flex flex-col lg:flex-row gap-4 h-[450px]">
+                <!-- Controls -->
+                <div class="w-full lg:w-1/3 space-y-4 bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Fungsi Dasar:</label>
+                        <select id="rot-func-select" class="w-full p-2 border border-blue-400 rounded bg-white text-blue-900 outline-none font-medium">
+                            <option value="quad">f(x) = x² (Kuadrat)</option>
+                            <option value="linear">f(x) = 2x + 1 (Linear)</option>
+                            <option value="abs">f(x) = |x| (Mutlak)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block font-bold text-gray-700">Putar Terhadap (0,0):</label>
+                        <button onclick="animateRotation(-90)" class="w-full text-left px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded font-semibold transition border border-red-300">🔄 90° Searah Jarum Jam</button>
+                        <button onclick="animateRotation(180)" class="w-full text-left px-4 py-2 bg-green-100 hover:bg-green-200 text-green-800 rounded font-semibold transition border border-green-300">🔄 180° (Setengah Putaran)</button>
+                        <button onclick="animateRotation(-270)" class="w-full text-left px-4 py-2 bg-orange-100 hover:bg-orange-200 text-orange-800 rounded font-semibold transition border border-orange-300">🔄 270° Searah Jarum Jam</button>
+                        <button onclick="resetRotation()" class="w-full text-center mt-2 px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded font-semibold transition">Kembalikan ke Asal</button>
+                    </div>
+
+                    <div id="function-warning" class="hidden mt-auto bg-red-50 border-l-4 border-red-500 p-3 text-sm text-red-800 font-medium">
+                        ⚠️ <b>Bukan Fungsi!</b> Uji garis vertikal memotong kurva merah di lebih dari satu titik.
+                    </div>
+                </div>
+                
+                <!-- Canvas Area -->
+                <div class="w-full lg:w-2/3 bg-white rounded-xl shadow-inner border border-gray-200 relative flex flex-col">
+                    <canvas id="rotationCanvas" class="flex-1 w-full h-full rounded-t-xl"></canvas>
+                    <div class="bg-slate-100 p-2 border-t border-slate-200 rounded-b-xl flex justify-around text-sm font-mono" id="coord-display">
+                        <!-- Filled by JS -->
+                        Menunggu...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide">
+            <div class="terpadu-label">📝 RUMUSKAN</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Simpulkan Konsepnya</h2>
+            <p class="text-gray-600 mb-4">Berdasarkan eksplorasi tadi, kita mendapatkan pola perubahan titik \( (x, y) \) yang diputar dengan pusat \( (0,0) \):</p>
+            
+            <div class="overflow-x-auto rounded-lg shadow-sm border border-gray-200 mb-6">
+                <table class="min-w-full bg-white text-left text-sm text-gray-700">
+                    <thead class="bg-blue-50 border-b border-blue-200">
+                        <tr>
+                            <th class="px-6 py-4 font-bold text-blue-900">Sudut Rotasi Pusat (0,0)</th>
+                            <th class="px-6 py-4 font-bold text-blue-900">Perubahan Koordinat</th>
+                            <th class="px-6 py-4 font-bold text-blue-900">Contoh: Titik A(2, 3)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-red-600">90° Searah Jarum Jam (Atau -90°)</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( (x, y) \rightarrow (y, -x) \)</td>
+                            <td class="px-6 py-4 font-mono">A'(3, -2)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-green-600">180°</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( (x, y) \rightarrow (-x, -y) \)</td>
+                            <td class="px-6 py-4 font-mono">A''(-2, -3)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-semibold text-orange-600">270° Searah Jarum Jam (Atau 90° Berlawanan)</td>
+                            <td class="px-6 py-4 text-lg font-bold">\( (x, y) \rightarrow (-y, x) \)</td>
+                            <td class="px-6 py-4 font-mono">A'''(-3, 2)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg shadow-sm">
+                <h4 class="font-bold text-purple-900 mb-1 flex items-center gap-2"><span>⚠️</span> Catatan Penting: Fungsi vs Relasi</h4>
+                <p class="text-gray-800">
+                    Rotasi kurva tidak selalu menghasilkan <b>fungsi</b>. Syarat fungsi adalah setiap nilai \( x \) hanya memiliki tepat satu nilai \( y \). 
+                    Jika parabola yang terbuka ke atas (seperti \( y=x^2 \)) diputar 90°, ia akan terbuka ke samping, sehingga satu nilai \( x \) memiliki dua nilai \( y \) (menjadi relasi, bukan fungsi).
+                </p>
+            </div>
+        </div>
+
+        <div id="slide-5" class="slide">
+            <div class="terpadu-label">💼 APLIKASI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Uji Kemampuanmu</h2>
+            
+            <div class="space-y-4 mt-2">
+                <!-- Kasus 1 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-400"></div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">🌸 Kasus 1: Desain Pola</h3>
+                    <p class="text-gray-700 mb-3">
+                        Seorang desainer membuat pola bunga dengan memutar titik-titik pada bidang koordinat. Jika titik ujung kelopak \( A(3,4) \) diputar 90° searah jarum jam dengan pusat (0,0), di manakah posisi bayangannya?
+                    </p>
+                    <button onclick="toggleSolusi('sol-rot-1', this)" class="bg-blue-100 text-blue-700 hover:bg-blue-200 font-semibold py-1.5 px-4 rounded text-sm transition">Tampilkan Jawaban</button>
+                    <div id="sol-rot-1" class="hidden mt-3 p-3 bg-gray-50 rounded border border-gray-200 text-gray-700">
+                        Aturan 90° searah jarum jam: \( (x, y) \rightarrow (y, -x) \)<br>
+                        Titik \( A(3, 4) \rightarrow A'(4, -3) \)
+                    </div>
+                </div>
+
+                <!-- Kasus 2 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-green-400"></div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">📈 Kasus 2: Rotasi Garis</h3>
+                    <p class="text-gray-700 mb-3">
+                        Diberikan fungsi linear \( f(x) = 2x + 1 \). Tentukan persamaan garis hasil rotasi 180° terhadap titik asal!
+                    </p>
+                    <button onclick="toggleSolusi('sol-rot-2', this)" class="bg-green-100 text-green-700 hover:bg-green-200 font-semibold py-1.5 px-4 rounded text-sm transition">Tampilkan Jawaban</button>
+                    <div id="sol-rot-2" class="hidden mt-3 p-3 bg-gray-50 rounded border border-gray-200 text-gray-700">
+                        Aturan 180°: \( (x, y) \rightarrow (-x, -y) \)<br>
+                        Substitusi \( y \) menjadi \( -y \) dan \( x \) menjadi \( -x \) ke persamaan \( y = 2x + 1 \):<br>
+                        \( -y = 2(-x) + 1 \)<br>
+                        \( -y = -2x + 1 \)<br>
+                        Kalikan dengan -1:<br>
+                        <b>\( y = 2x - 1 \)</b>
+                    </div>
+                </div>
+                
+                <!-- Kasus 3 -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-red-400"></div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">🔥 Kasus 3: Analisis HOTS</h3>
+                    <p class="text-gray-700 mb-3">
+                        Mengapa rotasi 90° dari \( f(x)=x^2 \) tidak menghasilkan fungsi? Jelaskan secara matematis!
+                    </p>
+                    <button onclick="toggleSolusi('sol-rot-3', this)" class="bg-red-100 text-red-700 hover:bg-red-200 font-semibold py-1.5 px-4 rounded text-sm transition">Tampilkan Jawaban</button>
+                    <div id="sol-rot-3" class="hidden mt-3 p-3 bg-gray-50 rounded border border-gray-200 text-gray-700">
+                        Rotasi 90° CCW (atau 270° CW): \( (x, y) \rightarrow (-y, x) \). <br>
+                        Artinya \( x' = -y \) dan \( y' = x \). <br>
+                        Substitusi \( x = y' \) dan \( y = -x' \) ke \( y = x^2 \):<br>
+                        \( -x' = (y')^2 \implies x' = -(y')^2 \).<br>
+                        Persamaan kurvanya menjadi \( x = -y^2 \). Kurva ini adalah parabola yang membuka ke kiri. Jika kita ambil \( x = -4 \), maka \( -4 = -y^2 \implies y^2 = 4 \implies y = 2 \) atau \( y = -2 \). <br>
+                        Karena satu nilai \( x \) memiliki dua nilai \( y \), kurva tersebut <b>bukan fungsi</b> (gagal uji garis vertikal).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
+            <div class="terpadu-label">🎮 GAMIFIKASI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Tantangan Rebutan: Master Rotasi</h2>
+            
+            <div id="quiz-container" class="max-w-4xl mx-auto w-full mt-2 h-[450px] flex flex-col">
+                
+                <!-- Setup Screen -->
+                <div id="quiz-setup" class="text-center p-8 bg-white rounded-xl shadow-sm border border-indigo-100 mt-4 flex-1 flex flex-col justify-center">
+                    <div class="text-6xl mb-4">🌪️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Persiapan Cerdas Cermat</h3>
+                    <p class="text-gray-600 mb-6">Siapa cepat mengangkat tangan, dia yang menjawab! Guru akan mengatur timer dan skor.</p>
+                    
+                    <div class="flex justify-center items-center gap-4 mb-8">
+                        <label class="font-bold text-indigo-900 text-lg">Jumlah Kelompok:</label>
+                        <input type="number" id="group-count" min="2" max="10" value="4" class="border-2 border-indigo-300 rounded-lg p-2 text-center text-xl w-24 focus:outline-none focus:border-indigo-500">
+                    </div>
+
+                    <button onclick="initQuiz()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 mx-auto">
+                        Mulai Pertandingan (15 Soal)
+                    </button>
+                </div>
+
+                <!-- Active Quiz Screen -->
+                <div id="quiz-active" class="hidden flex-col h-full">
+                    <div class="flex justify-between items-start mb-2 gap-4 bg-white/90 p-2 rounded">
+                        <div class="bg-gray-100 px-3 py-1.5 rounded-lg border border-gray-200 shrink-0">
+                            <span id="quiz-progress" class="text-sm font-bold text-gray-600">Soal 1 / 15</span>
+                        </div>
+                        <div class="bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-2">
+                            <span class="text-sm font-bold text-red-700">Waktu:</span>
+                            <span id="quiz-timer" class="text-lg font-mono font-bold text-red-600">15</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 flex flex-wrap justify-center gap-2 mb-2 bg-indigo-50 p-2 rounded border border-indigo-100 min-h-[40px]" id="mini-scoreboard">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl shadow-md border border-indigo-200 mb-2 relative flex-1 flex flex-col">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+                        <h4 id="quiz-question" class="text-xl font-bold text-gray-800 mb-4 leading-relaxed flex-shrink-0"></h4>
+                        <div id="quiz-interaction-area" class="w-full flex-1 overflow-y-auto pr-2">
+                            <!-- Dynamic inputs/buttons -->
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-feedback" class="hidden p-2 rounded text-center font-bold text-base border-2 mb-2 shrink-0"></div>
+                    <div id="quiz-award-area" class="hidden bg-yellow-50 border border-yellow-200 p-3 rounded-lg text-center shadow-sm shrink-0">
+                        <p class="font-bold text-yellow-800 mb-2 text-sm">🎖️ Berikan poin (+10) ke kelompok:</p>
+                        <div id="group-award-buttons" class="flex flex-wrap justify-center gap-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="quiz-result" class="hidden text-center p-8 bg-white rounded-xl shadow-md border border-indigo-100 mt-4 overflow-y-auto relative h-full">
+                    <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden rounded-xl"></div>
+                    <div class="text-6xl mb-2 animate-spin" style="animation-duration: 3s;">🏅</div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2 relative z-10">Master Rotasi</h3>
+                    <p class="text-gray-500 mb-4 relative z-10">Skor akhir dari 15 babak rebutan:</p>
+                    
+                    <div id="leaderboard-container" class="space-y-2 max-w-lg mx-auto mb-6 relative z-10">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button onclick="resetToSetup()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg relative z-10">Main Ulang</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="slide-7" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Ayo Bagikan Temuanmu</h2>
+            
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-5xl">🎤</div>
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (LKPD)</h3>
+                        <p class="text-gray-700 mb-4 text-lg bg-blue-50 p-3 rounded">
+                            Bandingkan hasil rotasi fungsi linear \( f(x) = 2x \) dan fungsi kuadrat \( f(x) = x^2 \) terhadap titik asal dengan sudut 90° searah jarum jam.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded border border-gray-200 shadow-sm">
+                                <h4 class="font-bold text-blue-800 mb-1">Pertanyaan 1:</h4>
+                                <p class="text-gray-700">Buktikan secara aljabar bahwa bayangan \( f(x) = 2x \) setelah dirotasi 90° searah jarum jam masih merupakan sebuah fungsi linear!</p>
+                            </div>
+                            <div class="bg-white p-4 rounded border border-gray-200 shadow-sm">
+                                <h4 class="font-bold text-purple-800 mb-1">Pertanyaan 2:</h4>
+                                <p class="text-gray-700">Gambarkan (secara kasar) bayangan dari \( f(x) = x^2 \) setelah dirotasi 90° searah. Jelaskan menggunakan "Uji Garis Vertikal" mengapa grafik tersebut bukan fungsi!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 border-2 border-dashed border-indigo-300 rounded-xl p-4 bg-indigo-50/50">
+                <h4 class="text-center font-semibold text-indigo-700 mb-1 uppercase tracking-wide text-sm">Kesimpulan Guru</h4>
+                <div class="flex flex-col items-center justify-center text-indigo-800 italic text-center text-sm">
+                    <p>"Rotasi 90° menukar peran sumbu X dan sumbu Y. Garis lurus yang diputar akan tetap jadi garis lurus (fungsi), kecuali jika menjadi tegak lurus sumbu X. Namun kurva parabola yang memanjang ke sumbu Y, jika diputar 90° akan memanjang ke sumbu X, sehingga gagal menjadi fungsi."</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-8" class="slide">
+            <div class="terpadu-label">🌍 DUNIAWI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Apa Manfaatnya Buatmu?</h2>
+            <p class="text-gray-600 mb-6">Konsep perputaran dengan titik pusat sangat melekat pada kehidupan dan semesta.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/1e293b/ffffff?text=Orbit+Planet" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Astronomi</h3>
+                    <p class="text-xs text-gray-600 text-center">
+                        Pergerakan planet mengelilingi matahari atau bumi berputar pada porosnya mengikuti prinsip rotasi mengelilingi sebuah titik pusat/sumbu.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/047857/ffffff?text=Turbin+%26+Roda" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Teknologi Mesin</h3>
+                    <p class="text-xs text-gray-600 text-center">
+                        Roda gigi (gear), kincir angin, dan motor listrik beroperasi dengan memutar komponen pada pusat porosnya. Koordinat titik pada roda berubah konstan.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-32 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                        <img src="https://placehold.co/300x200/db2777/ffffff?text=Desain+Mandala" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-center mb-1">Seni Ornamen</h3>
+                    <p class="text-xs text-gray-600 text-center">
+                        Membuat pola bunga, mandala, atau ukiran geometris dilakukan dengan menduplikasi satu bentuk dan merotasikannya beberapa derajat terhadap titik tengah.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-9" class="slide">
+            <div class="terpadu-label">🕌 UKHROWI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Ilmu Ini untuk Allah</h2>
+            
+            <div class="flex flex-col items-center justify-center h-full space-y-4 mt-2">
+                
+                <div class="text-center px-4 w-full">
+                    <h3 class="text-indigo-900 mb-2 font-arabic leading-relaxed" style="font-size: 1.8rem; line-height: 2;">
+                        لَا الشَّمْسُ يَنْۢبَغِيْ لَهَآ اَنْ تُدْرِكَ الْقَمَرَ وَلَا الَّيْلُ سَابِقُ النَّهَارِ ۗوَكُلٌّ فِيْ فَلَكٍ يَّسْبَحُوْنَ
+                    </h3>
+                    <p class="text-sm font-bold text-gray-800 mb-1">QS. Yasin (36): 40</p>
+                    <p class="text-gray-700 italic text-sm mb-4">"Matahari tidak mungkin mengejar bulan dan malam pun tidak dapat mendahului siang. <b>Masing-masing beredar pada garis edarnya (orbit).</b>"</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-indigo-200 shadow-sm w-full max-w-4xl text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-indigo-500"></div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Perputaran (rotasi) adalah hukum alam semesta yang diciptakan Allah. Dari elektron terkecil yang mengelilingi inti atom, hingga bumi yang berotasi pada porosnya, semua bergerak dalam orbit yang sangat presisi dan matematis. 
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mt-2 font-semibold text-indigo-800">
+                        Mereka berputar mengikuti ketetapan pusat (poros) tanpa pernah bertabrakan.
+                    </p>
+                </div>
+
+                <div class="w-full max-w-4xl bg-indigo-50 rounded-lg p-4 border border-indigo-200 text-center shadow-inner mt-2">
+                    <p class="text-indigo-700 text-xs font-bold mb-1 uppercase tracking-wider">Refleksi Hati 📝</p>
+                    <p class="text-indigo-900 italic font-medium text-sm">"Seperti planet yang berputar mengelilingi pusat tata surya agar tetap seimbang, sudahkah kita menjadikan Allah sebagai 'Titik Pusat' perputaran hidup kita agar hidup kita tidak keluar dari jalurnya?"</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-10" class="slide">
+            <div class="terpadu-label">📌 RINGKASAN</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">Kesimpulan & Penutup</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4 flex items-center gap-2"><span>🔄</span> Rumus Rotasi Pusat (0,0)</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <span class="font-bold block">90° Searah Jarum Jam</span>
+                            <span class="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded">\( (y, -x) \)</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <span class="font-bold block">180° (Setengah Putaran)</span>
+                            <span class="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded">\( (-x, -y) \)</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <span class="font-bold block">270° Searah (-90°)</span>
+                            <span class="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded">\( (-y, x) \)</span>
+                        </li>
+                        <li class="mt-2 text-sm text-red-600 bg-red-50 p-2 rounded font-medium">
+                            * Ingat: Memutar fungsi kuadrat 90° akan mengubahnya menjadi relasi (bukan fungsi).
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="bg-gradient-to-br from-blue-700 to-indigo-800 p-6 rounded-xl text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-20 text-8xl">🧩</div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-100 relative z-10">Pertemuan Berikutnya:</h3>
+                        <p class="text-white/90 text-lg relative z-10">
+                            Kita telah selesai dengan Translasi, Refleksi, Dilatasi, dan Rotasi. Selanjutnya: <b>Kombinasi Transformasi Fungsi!</b>
+                        </p>
+                    </div>
+                    
+                    <div class="text-center p-4">
+                        <p class="text-xl font-bold text-gray-800 mb-2">"Tetaplah berputar pada poros kebaikan."</p>
+                        <p class="text-gray-500 font-medium">Alhamdulillahirabbil'alamin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation & Information Bar (Bottom) -->
+    <div class="nav-bar !h-auto pb-2 pt-0 px-4 md:px-8">
+        
+        <!-- TOP ROW: Ticker (Underneath) and Timers (Right, Above) -->
+        <div class="w-full relative h-10 flex items-center justify-end mb-1">
+            
+            <!-- Running Text Ticker -->
+            <div class="absolute inset-0 z-0 flex items-center overflow-hidden bg-transparent rounded">
+                <div class="animate-marquee font-medium flex items-center gap-6 text-sm text-indigo-200 pr-[280px]">
+                    <span>📘 <b>Mata Pelajaran:</b> Matematika</span>
+                    <span class="text-indigo-400">•</span>
+                    <span>🔍 <b>Materi:</b> Rotasi Fungsi (Perputaran Grafik)</span>
+                    <span class="text-indigo-400">•</span>
+                    <span>🏫 <b>Kelas:</b> XI SMA</span>
+                    <span class="text-indigo-400">•</span>
+                    <span>🏫 <b>Sekolah:</b> SMA Islam Terpadu Al Ishlah</span>
+                    <span class="text-indigo-400">•</span>
+                    <span>👨‍🏫 <b>Guru Pengajar:</b> Rahmat Djafar, S.Pd., Gr</span>
+                    <span class="text-indigo-400">•</span>
+                    <span>🎯 <b>Modul:</b> Transformasi Fungsi (Pertemuan 4)</span>
+                </div>
+            </div>
+
+            <!-- Timer Panel (Bottom Right, Solid background) -->
+            <div class="relative z-10 flex items-center gap-3 bg-slate-900 border-l border-t border-indigo-500/50 px-4 py-1.5 rounded-tl-lg shadow-xl translate-x-4 md:translate-x-8">
+                <div class="flex items-center gap-1.5 border-r border-slate-600 pr-3">
+                    <span class="text-slate-300 text-[10px] uppercase tracking-wider leading-tight">Waktu<br>Slide</span>
+                    <span id="slide-timer" class="font-bold text-yellow-400 font-mono text-base">00:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-slate-300 text-[10px] uppercase tracking-wider leading-tight">Sisa<br>Total</span>
+                    <span id="global-timer" class="font-bold text-blue-400 font-mono text-base">120:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ROW: Navigation Buttons & Indicator -->
+        <div class="w-full flex justify-between items-center px-1 py-0.5">
+            
+            <!-- KOTAK PEMBUNGKUS BARU -->
+            <div class="flex items-center gap-2">
+                <!-- Tombol Baru ke index.html -->
+                <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors shadow-md flex items-center gap-1">
+                    &#8962; Menu Utama
+                </a>
+                
+                <!-- Tombol Sebelumnya Bawaan File -->
+                <button onclick="prevSlide()" id="btn-prev" class="bg-white/10 hover:bg-white/20 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                    &#8592; Sebelumnya
+                </button>
+            </div>
+            
+            <div class="text-white/90 text-sm font-semibold tracking-wide" id="slide-indicator">
+                Slide 1 dari 10
+            </div>
+            
+            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                Selanjutnya &#8594;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- TIMER LOGIC ---
+        let globalTimeMax = 120 * 60; // 3 x 40 minutes = 120 mins
+        let globalTimeLeft = globalTimeMax;
+        
+        // Alokasi waktu (menit) untuk masing-masing slide
+        const slideAllocations = [5, 10, 15, 10, 15, 30, 10, 10, 10, 5]; 
+        let slideTimeLeft = 0;
+        let timerInterval = null;
+
+        function formatTime(seconds) {
+            const isNegative = seconds < 0;
+            const absSec = Math.abs(seconds);
+            const m = Math.floor(absSec / 60).toString().padStart(2, '0');
+            const s = (absSec % 60).toString().padStart(2, '0');
+            return `${isNegative ? '-' : ''}${m}:${s}`;
+        }
+
+        function updateTimers() {
+            globalTimeLeft--;
+            slideTimeLeft--;
+            
+            const gTimerEl = document.getElementById('global-timer');
+            const sTimerEl = document.getElementById('slide-timer');
+
+            gTimerEl.innerText = formatTime(globalTimeLeft);
+            sTimerEl.innerText = formatTime(slideTimeLeft);
+
+            if (slideTimeLeft < 0) {
+                sTimerEl.classList.remove('text-yellow-400');
+                sTimerEl.classList.add('text-red-500', 'animate-pulse');
+            } else {
+                sTimerEl.classList.add('text-yellow-400');
+                sTimerEl.classList.remove('text-red-500', 'animate-pulse');
+            }
+
+            if (globalTimeLeft < 0) {
+                gTimerEl.classList.remove('text-blue-400');
+                gTimerEl.classList.add('text-red-500');
+            }
+        }
+
+        function resetSlideTimer(slideIndex) {
+            slideTimeLeft = slideAllocations[slideIndex - 1] * 60;
+            document.getElementById('slide-timer').innerText = formatTime(slideTimeLeft);
+        }
+
+        function startTimers() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimers, 1000);
+        }
+
+        // --- SLIDE NAVIGATION ---
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function updateNav() {
+            document.getElementById('slide-indicator').innerText = `Slide ${currentSlide} dari ${totalSlides}`;
+            document.getElementById('btn-prev').disabled = currentSlide === 1;
+            document.getElementById('btn-next').disabled = currentSlide === totalSlides;
+            
+            resetSlideTimer(currentSlide);
+
+            // Re-render MathJax on slide change
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err.message));
+            }
+
+            // Init canvas specifically when slide 3 is shown to get correct dimensions
+            if(currentSlide === 3) {
+                setTimeout(() => { initCanvas(); }, 100);
+            }
+        }
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${n}`).classList.add('active');
+            updateNav();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        updateNav();
+        startTimers();
+
+        // --- SLIDE 5 (APLIKASI) TOGGLE ---
+        function toggleSolusi(id, btn) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                btn.innerText = "Sembunyikan Jawaban";
+            } else {
+                el.classList.add('hidden');
+                btn.innerText = "Tampilkan Jawaban";
+            }
+        }
+
+        // --- SLIDE 3 CANVAS LOGIC ---
+        const canvas = document.getElementById('rotationCanvas');
+        let ctx = null;
+        let cWidth = 0, cHeight = 0;
+        let scale = 30; // pixels per unit
+        
+        let basePoints = []; // Original points
+        let currentPoints = []; // Animated points
+        let targetPoints = []; // Destination points
+        
+        let animationFrame = null;
+        let animProgress = 1; // 0 to 1
+        let currentAngle = 0;
+        
+        const funcSelect = document.getElementById('rot-func-select');
+        const coordDisplay = document.getElementById('coord-display');
+        const funcWarning = document.getElementById('function-warning');
+
+        function initCanvas() {
+            if(!ctx) {
+                ctx = canvas.getContext('2d');
+                // Handle high DPI displays
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.scale(dpr, dpr);
+                cWidth = rect.width;
+                cHeight = rect.height;
+                
+                funcSelect.addEventListener('change', generateBasePoints);
+                generateBasePoints();
+            }
+        }
+
+        function f(x, type) {
+            if(type === 'quad') return x * x;
+            if(type === 'linear') return 2 * x + 1;
+            if(type === 'abs') return Math.abs(x);
+            return 0;
+        }
+
+        function generateBasePoints() {
+            const type = funcSelect.value;
+            basePoints = [];
+            // Generate points from x = -5 to 5
+            for(let x = -5; x <= 5; x += 0.5) {
+                let y = f(x, type);
+                // Keep points within reasonable bounds visually
+                if(y <= 10 && y >= -10) {
+                    basePoints.push({x: x, y: y});
+                }
+            }
+            // Add specific integer points for clear coordinate display
+            basePoints = [
+                {x: -2, y: f(-2, type)},
+                {x: -1, y: f(-1, type)},
+                {x: 0, y: f(0, type)},
+                {x: 1, y: f(1, type)},
+                {x: 2, y: f(2, type)}
+            ];
+            
+            resetRotation();
+        }
+
+        function drawGrid() {
+            ctx.clearRect(0, 0, cWidth, cHeight);
+            ctx.save();
+            ctx.translate(cWidth/2, cHeight/2); // Origin at center
+            
+            // Grid lines
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            for(let i = -10; i <= 10; i++) {
+                ctx.beginPath(); ctx.moveTo(i*scale, -cHeight/2); ctx.lineTo(i*scale, cHeight/2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-cWidth/2, i*scale); ctx.lineTo(cWidth/2, i*scale); ctx.stroke();
+            }
+            
+            // Axes
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(-cWidth/2, 0); ctx.lineTo(cWidth/2, 0); ctx.stroke(); // X
+            ctx.beginPath(); ctx.moveTo(0, -cHeight/2); ctx.lineTo(0, cHeight/2); ctx.stroke(); // Y
+            
+            // Labels
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '12px Arial';
+            ctx.fillText('X', cWidth/2 - 15, -10);
+            ctx.fillText('Y', 10, -cHeight/2 + 15);
+            ctx.fillText('(0,0)', 5, 15);
+            
+            ctx.restore();
+        }
+
+        function drawCurve(points, color, isDashed = false) {
+            if(points.length === 0) return;
+            ctx.save();
+            ctx.translate(cWidth/2, cHeight/2);
+            ctx.scale(1, -1); // Invert Y axis for math coordinates
+            
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            if(isDashed) ctx.setLineDash([5, 5]);
+            
+            ctx.beginPath();
+            // Since we only have 5 sample points, connect them smoothly if possible, but lineTo is safer for arbitrary rotation
+            ctx.moveTo(points[0].x * scale, points[0].y * scale);
+            for(let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x * scale, points[i].y * scale);
+            }
+            ctx.stroke();
+            
+            // Draw Points
+            ctx.fillStyle = color;
+            for(let i = 0; i < points.length; i++) {
+                ctx.beginPath();
+                ctx.arc(points[i].x * scale, points[i].y * scale, 5, 0, 2*Math.PI);
+                ctx.fill();
+            }
+            
+            ctx.restore();
+        }
+
+        function renderCanvas() {
+            drawGrid();
+            drawCurve(basePoints, '#3b82f6', true); // Original in dashed blue
+            drawCurve(currentPoints, currentAngle === 0 ? '#3b82f6' : (currentAngle === -90 ? '#ef4444' : (currentAngle === 180 ? '#10b981' : '#f97316'))); // Animated
+        }
+
+        function animateRotation(targetAngleDeg) {
+            if(animationFrame) cancelAnimationFrame(animationFrame);
+            
+            currentAngle = targetAngleDeg;
+            const rad = targetAngleDeg * Math.PI / 180;
+            
+            // Calculate target points based on rotation matrix
+            targetPoints = basePoints.map(p => {
+                // (x cos a - y sin a, x sin a + y cos a). Note: JS Math.sin/cos takes radians.
+                // For screen/math Y axis inversion, we just use standard math formulas.
+                let nx = p.x * Math.cos(rad) - p.y * Math.sin(rad);
+                let ny = p.x * Math.sin(rad) + p.y * Math.cos(rad);
+                // Round to avoid floating point issues (e.g. 0.0000000001)
+                return { x: Math.round(nx*10)/10, y: Math.round(ny*10)/10 };
+            });
+
+            animProgress = 0;
+            const duration = 1000; // ms
+            const startTime = performance.now();
+            
+            // Start points for animation
+            const startPoints = JSON.parse(JSON.stringify(currentPoints.length ? currentPoints : basePoints));
+
+            function step(time) {
+                animProgress = (time - startTime) / duration;
+                if (animProgress > 1) animProgress = 1;
+                
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - animProgress, 3);
+
+                currentPoints = startPoints.map((sp, i) => {
+                    const tp = targetPoints[i];
+                    return {
+                        x: sp.x + (tp.x - sp.x) * ease,
+                        y: sp.y + (tp.y - sp.y) * ease
+                    };
+                });
+
+                renderCanvas();
+
+                if (animProgress < 1) {
+                    animationFrame = requestAnimationFrame(step);
+                } else {
+                    updateCoordDisplay();
+                    checkFunctionWarning(targetAngleDeg);
+                }
+            }
+            animationFrame = requestAnimationFrame(step);
+        }
+
+        function resetRotation() {
+            if(animationFrame) cancelAnimationFrame(animationFrame);
+            currentAngle = 0;
+            currentPoints = JSON.parse(JSON.stringify(basePoints));
+            targetPoints = JSON.parse(JSON.stringify(basePoints));
+            renderCanvas();
+            updateCoordDisplay();
+            funcWarning.classList.add('hidden');
+        }
+
+        function updateCoordDisplay() {
+            coordDisplay.innerHTML = '';
+            for(let i=0; i<3; i++) { // Show only 3 points to save space
+                if(basePoints[i]) {
+                    const el = document.createElement('div');
+                    el.className = 'text-center';
+                    const bp = basePoints[i];
+                    const cp = targetPoints[i];
+                    el.innerHTML = `Asli: <b>(${bp.x}, ${bp.y})</b> <br> Rotasi: <b class="text-red-600">(${cp.x}, ${cp.y})</b>`;
+                    coordDisplay.appendChild(el);
+                }
+            }
+        }
+
+        function checkFunctionWarning(angle) {
+            const type = funcSelect.value;
+            // Kuadrat (x^2) or Mutlak (|x|) rotated 90 or 270 (which is -90) becomes a relation, not a function
+            if((type === 'quad' || type === 'abs') && (angle === -90 || angle === -270)) {
+                funcWarning.classList.remove('hidden');
+            } else {
+                funcWarning.classList.add('hidden');
+            }
+        }
+
+        // --- GAMIFIKASI LOGIC ---
+        const quizData = [
+            // Q1-5: PG
+            { type: 'pg', q: "Rotasi 90° searah jarum jam terhadap titik asal (0,0) akan memetakan titik \\( (x,y) \\) menjadi...", opts: ["\\( (-x, -y) \\)", "\\( (y, -x) \\)", "\\( (-y, x) \\)", "\\( (x, -y) \\)"], ans: 1 },
+            { type: 'pg', q: "Titik B(4, 2) dirotasi 180° terhadap titik pusat (0,0). Koordinat bayangannya adalah...", opts: ["\\( (4, -2) \\)", "\\( (-4, 2) \\)", "\\( (-4, -2) \\)", "\\( (-2, -4) \\)"], ans: 2 },
+            { type: 'pg', q: "Sebuah rotasi mengubah titik \\( (x, y) \\) menjadi \\( (-y, x) \\). Ini adalah aturan untuk rotasi sebesar...", opts: ["90° searah jarum jam", "180°", "270° searah jarum jam", "360°"], ans: 2 },
+            { type: 'pg', q: "Jika grafik fungsi linear \\( y = 3x \\) dirotasi 180°, persamaannya menjadi...", opts: ["\\( y = -3x \\)", "\\( y = 3x \\)", "\\( y = \\frac{1}{3}x \\)", "\\( y = -\\frac{1}{3}x \\)"], ans: 1 }, // -y = 3(-x) -> -y = -3x -> y = 3x (tetap)
+            { type: 'pg', q: "Rotasi grafik manakah yang TIDAK menghasilkan fungsi (gagal uji garis vertikal)?", opts: ["Fungsi linear \\( y = 2x \\) diputar 90°", "Fungsi kuadrat \\( y = x^2 \\) diputar 180°", "Fungsi kuadrat \\( y = x^2 \\) diputar 90°", "Garis lurus \\( y = 5 \\) diputar 180°"], ans: 2 },
+            
+            // Q6-10: Isian Lengkap
+            { type: 'isian', q: "Rotasi 270° searah jarum jam sama hasilnya dengan rotasi {input}° berlawanan arah jarum jam.", inputs: ['90'] },
+            { type: 'isian', q: "Titik P(-3, 5) diputar 90° searah jarum jam. Koordinat y bayangannya adalah {input}.", inputs: ['3'] }, // x,y -> y,-x -> (5, -(-3)) -> (5, 3)
+            { type: 'isian', q: "Bayangan titik Q(a, b) setelah dirotasi 180° adalah (-2, 7). Nilai a adalah {input}.", inputs: ['2'] }, // -a=-2 -> a=2
+            { type: 'isian', q: "Kurva \\( y = x^2 \\) yang terbuka ke atas, jika diputar 180° akan menjadi kurva parabola yang terbuka ke arah {input}. (Ketik: atas/bawah/kiri/kanan)", inputs: ['bawah'] },
+            { type: 'isian', q: "Untuk merotasi titik, kita biasanya menggunakan titik (0,0) sebagai {input} rotasi.", inputs: ['pusat'] },
+
+            // Q11-15: Jodohkan & PG Mix
+            { type: 'jodohkan', q: "Cocokkan perubahan koordinat dengan besar sudut rotasinya (pusat 0,0):", pairs: [
+                { left: "\\( (x, y) \\rightarrow (-x, -y) \\)", rightAns: "180 Derajat", opts: ["90 Derajat Searah", "180 Derajat", "270 Derajat Searah"] },
+                { left: "\\( (x, y) \\rightarrow (y, -x) \\)", rightAns: "90 Derajat Searah", opts: ["90 Derajat Searah", "180 Derajat", "270 Derajat Searah"] },
+                { left: "\\( (x, y) \\rightarrow (-y, x) \\)", rightAns: "270 Derajat Searah", opts: ["90 Derajat Searah", "180 Derajat", "270 Derajat Searah"] }
+            ]},
+            { type: 'pg', q: "Persamaan garis \\( y = -x + 4 \\) dirotasi 90° searah jarum jam. Persamaan bayangannya adalah...", opts: ["\\( x = y + 4 \\)", "\\( y = x + 4 \\)", "\\( x = -y - 4 \\)", "\\( y = x - 4 \\)"], ans: 3 }, // (y,-x). let x'=y, y'=-x. so x=-y', y=x'. Sub to y=-x+4: x' = -(-y') + 4 -> x' = y' + 4 -> y'=x'-4
+            { type: 'jodohkan', q: "Titik A(1, 2) dirotasi beruntun. Tentukan hasil akhirnya:", pairs: [
+                { left: "Rotasi 90° searah, lalu 90° searah lagi", rightAns: "(-1, -2)", opts: ["(2, -1)", "(-1, -2)", "(-2, 1)"] },
+                { left: "Rotasi 180°, lalu 90° searah", rightAns: "(-2, 1)", opts: ["(2, -1)", "(-1, -2)", "(-2, 1)"] } // 180 -> (-1,-2). 90 searah (y,-x) -> (-2, -(-1)) -> (-2, 1)
+            ]},
+            { type: 'isian', q: "Pada rotasi 90° searah jarum jam, posisi x dan y saling bertukar, dan koordinat {input} yang baru bernilai negatif dari koordinat awalnya. (Ketik: x / y)", inputs: ['y'] },
+            { type: 'pg', q: "Perputaran bumi mengelilingi matahari merupakan salah satu fenomena yang menerapkan konsep rotasi. Jika bumi dianggap berotasi 180° dari posisi awalnya, berapa lama waktu yang dibutuhkan?", opts: ["3 bulan", "6 bulan", "9 bulan", "12 bulan"], ans: 1 } // Setengah putaran orbit = 6 bulan
+        ];
+
+        let groups = [];
+        let currentQ = 0;
+        let questionTimerInterval = null;
+        let qTimeLeft = 15;
+        
+        const quizSetup = document.getElementById('quiz-setup');
+        const quizActive = document.getElementById('quiz-active');
+        const quizResult = document.getElementById('quiz-result');
+        const qText = document.getElementById('quiz-question');
+        const qArea = document.getElementById('quiz-interaction-area');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const awardArea = document.getElementById('quiz-award-area');
+        const groupAwardBtns = document.getElementById('group-award-buttons');
+        const miniScoreboard = document.getElementById('mini-scoreboard');
+        const progText = document.getElementById('quiz-progress');
+        const qTimerDisplay = document.getElementById('quiz-timer');
+
+        function initQuiz() {
+            const count = parseInt(document.getElementById('group-count').value) || 4;
+            groups = [];
+            for (let i = 1; i <= count; i++) {
+                groups.push({ name: `Kelompok ${i}`, score: 0 });
+            }
+            
+            currentQ = 0;
+            quizSetup.classList.add('hidden');
+            quizResult.classList.add('hidden');
+            document.getElementById('confetti-container').innerHTML = '';
+            quizActive.classList.remove('hidden');
+            quizActive.classList.add('flex');
+            
+            buildMiniScoreboard();
+            loadQuestion();
+        }
+
+        function buildMiniScoreboard() {
+            miniScoreboard.innerHTML = '';
+            groups.forEach(g => {
+                const el = document.createElement('div');
+                el.className = 'text-xs font-bold bg-white text-indigo-900 px-2 py-1 rounded shadow-sm border border-indigo-200 transition-all';
+                el.innerText = `${g.name}: ${g.score}`;
+                miniScoreboard.appendChild(el);
+            });
+        }
+
+        function startQuestionTimer() {
+            clearInterval(questionTimerInterval);
+            qTimeLeft = 15;
+            qTimerDisplay.innerText = qTimeLeft;
+            qTimerDisplay.parentElement.classList.remove('bg-red-500', 'text-white');
+            
+            questionTimerInterval = setInterval(() => {
+                qTimeLeft--;
+                qTimerDisplay.innerText = qTimeLeft;
+                if(qTimeLeft <= 5) {
+                    qTimerDisplay.parentElement.classList.add('bg-red-500', 'text-white');
+                }
+                if(qTimeLeft <= 0) {
+                    clearInterval(questionTimerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            // Disable inputs
+            qArea.querySelectorAll('button, input, select').forEach(el => el.disabled = true);
+            showWrong("Waktu Habis! ⏰");
+        }
+
+        function loadQuestion() {
+            clearInterval(questionTimerInterval);
+            qFeedback.classList.add('hidden');
+            awardArea.classList.add('hidden');
+            qArea.innerHTML = '';
+            
+            let q = quizData[currentQ];
+            progText.innerText = `Soal ${currentQ + 1} / ${quizData.length}`;
+            
+            if (q.type === 'isian') {
+                let parts = q.q.split('{input}');
+                let html = parts[0];
+                for(let i=1; i<parts.length; i++) {
+                    html += `<input type="text" id="input-isian-${i-1}" class="w-24 border-b-2 border-indigo-500 bg-indigo-50 text-center font-bold outline-none mx-1 text-indigo-900" autocomplete="off">`;
+                    html += parts[i];
+                }
+                qText.innerHTML = html;
+                
+                const btnCheck = document.createElement('button');
+                btnCheck.className = 'mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg w-full transition';
+                btnCheck.innerText = 'Verifikasi Jawaban Kelompok';
+                btnCheck.onclick = () => { clearInterval(questionTimerInterval); checkIsian(q.inputs); };
+                qArea.appendChild(btnCheck);
+                
+            } else {
+                qText.innerHTML = q.q;
+            }
+
+            if (q.type === 'pg') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-2';
+                q.opts.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-pg-btn w-full text-left p-3 rounded-lg border-2 border-gray-200 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-400 font-medium text-gray-800 transition-colors text-sm';
+                    btn.innerHTML = opt;
+                    btn.onclick = () => { clearInterval(questionTimerInterval); checkPG(index, q.ans, btn); };
+                    grid.appendChild(btn);
+                });
+                qArea.appendChild(grid);
+            } 
+            else if (q.type === 'jodohkan') {
+                const list = document.createElement('div');
+                list.className = 'space-y-2';
+                q.pairs.forEach((pair, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col md:flex-row md:items-center justify-between bg-gray-50 p-2 rounded-lg border border-gray-200 gap-2 text-sm';
+                    
+                    const leftSide = document.createElement('div');
+                    leftSide.className = 'font-semibold text-indigo-900 flex-1';
+                    leftSide.innerHTML = pair.left;
+                    
+                    const select = document.createElement('select');
+                    select.id = `select-jodoh-${index}`;
+                    select.className = 'border-2 border-indigo-300 rounded p-1 focus:outline-none focus:border-indigo-500 font-medium bg-white flex-1';
+                    
+                    let optsHTML = '<option value="">-- Pilih --</option>';
+                    pair.opts.forEach(o => { optsHTML += `<option value="${o}">${o}</option>`; });
+                    select.innerHTML = optsHTML;
+                    
+                    row.appendChild(leftSide);
+                    row.appendChild(select);
+                    list.appendChild(row);
+                });
+                qArea.appendChild(list);
+                
+                const btnCheck = document.createElement('button');
+                btnCheck.className = 'mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg w-full transition text-sm';
+                btnCheck.innerText = 'Verifikasi Pasangan';
+                btnCheck.onclick = () => { clearInterval(questionTimerInterval); checkJodohkan(q.pairs); };
+                qArea.appendChild(btnCheck);
+            }
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise([qText, qArea]).catch(err => console.log(err.message));
+            }
+
+            startQuestionTimer();
+        }
+
+        // --- ANSWER VERIFICATION ---
+        function checkPG(selectedIndex, correctIndex, btnElement) {
+            const allBtns = qArea.querySelectorAll('.quiz-pg-btn');
+            allBtns.forEach(b => { b.disabled = true; b.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-400'); });
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                showCorrectAndAward();
+            } else {
+                btnElement.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                allBtns[correctIndex].classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                showWrong();
+            }
+        }
+
+        function checkIsian(correctInputs) {
+            let allCorrect = true;
+            for(let i=0; i<correctInputs.length; i++){
+                const inputEl = document.getElementById(`input-isian-${i}`);
+                if (inputEl.value.trim().toLowerCase() !== correctInputs[i].toLowerCase()) {
+                    allCorrect = false;
+                    inputEl.classList.add('bg-red-200');
+                } else {
+                    inputEl.classList.remove('bg-red-200');
+                    inputEl.classList.add('bg-green-200');
+                }
+            }
+            if (allCorrect) showCorrectAndAward();
+            else showWrong();
+        }
+
+        function checkJodohkan(pairs) {
+            let allCorrect = true;
+            for(let i=0; i<pairs.length; i++){
+                const selectEl = document.getElementById(`select-jodoh-${i}`);
+                if (selectEl.value !== pairs[i].rightAns) {
+                    allCorrect = false;
+                    selectEl.classList.add('bg-red-100', 'border-red-500');
+                } else {
+                    selectEl.classList.remove('bg-red-100', 'border-red-500');
+                    selectEl.classList.add('bg-green-100', 'border-green-500');
+                }
+            }
+            if (allCorrect) showCorrectAndAward();
+            else showWrong();
+        }
+
+        // --- FEEDBACK & SCORE ALLOCATION ---
+        function showCorrectAndAward() {
+            qFeedback.classList.remove('hidden');
+            qFeedback.innerHTML = '✔️ Tepat Sekali!';
+            qFeedback.className = 'p-2 mt-2 rounded text-center font-bold bg-green-100 text-green-800 border border-green-400 shrink-0';
+            
+            groupAwardBtns.innerHTML = '';
+            groups.forEach((g, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-1 px-3 rounded text-sm shadow';
+                btn.innerText = g.name;
+                btn.onclick = () => awardPoints(idx);
+                groupAwardBtns.appendChild(btn);
+            });
+            
+            const btnSkip = document.createElement('button');
+            btnSkip.className = 'bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-1 px-3 rounded text-sm shadow ml-2';
+            btnSkip.innerText = 'Lanjut (Tanpa Poin)';
+            btnSkip.onclick = () => nextQuestion();
+            groupAwardBtns.appendChild(btnSkip);
+
+            awardArea.classList.remove('hidden');
+        }
+
+        function showWrong(msg = '❌ Salah! Kesempatan dilempar ke kelompok lain.') {
+            qFeedback.classList.remove('hidden');
+            qFeedback.innerHTML = msg;
+            qFeedback.className = 'p-2 mt-2 rounded text-center font-bold bg-red-100 text-red-800 border border-red-400 shrink-0';
+            awardArea.classList.add('hidden');
+            
+            if(!document.getElementById('btn-force-next')) {
+                const btnSkip = document.createElement('button');
+                btnSkip.id = 'btn-force-next';
+                btnSkip.className = 'block mx-auto mt-2 bg-slate-600 hover:bg-slate-700 text-white font-bold py-1.5 px-4 rounded-lg text-sm';
+                btnSkip.innerText = 'Lanjut ke Soal Berikutnya';
+                btnSkip.onclick = () => nextQuestion();
+                qFeedback.appendChild(btnSkip);
+            }
+        }
+
+        function awardPoints(groupIndex) {
+            groups[groupIndex].score += 10;
+            buildMiniScoreboard();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                showLeaderboard();
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#fde047', '#a855f7', '#3b82f6', '#ef4444', '#10b981'];
+            for(let i=0; i<80; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'absolute w-3 h-3 rounded-sm opacity-80';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.top = -10 + 'px';
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                const duration = Math.random() * 2 + 2;
+                const delay = Math.random() * 1;
+                
+                conf.animate([
+                    { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${Math.random()*200 - 100}px, 600px, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    delay: delay * 1000,
+                    easing: 'cubic-bezier(.37,0,.63,1)',
+                    fill: 'forwards'
+                });
+                
+                container.appendChild(conf);
+            }
+        }
+
+        function showLeaderboard() {
+            quizActive.classList.add('hidden');
+            quizActive.classList.remove('flex');
+            quizResult.classList.remove('hidden');
+            
+            groups.sort((a, b) => b.score - a.score);
+            
+            const container = document.getElementById('leaderboard-container');
+            container.innerHTML = '';
+            
+            const colors = ['bg-yellow-300', 'bg-slate-200', 'bg-orange-300']; 
+            
+            groups.forEach((g, idx) => {
+                const bar = document.createElement('div');
+                let colorClass = colors[idx] || 'bg-white border-indigo-200';
+                let rankStr = idx === 0 ? '👑 Juara 1' : (idx === 1 ? '🥈 Juara 2' : (idx === 2 ? '🥉 Juara 3' : `#${idx+1}`));
+                
+                bar.className = `flex justify-between items-center p-3 rounded-xl shadow-sm border ${colorClass} transition-transform hover:scale-105`;
+                bar.innerHTML = `
+                    <span class="font-bold text-gray-900">${rankStr} - ${g.name}</span>
+                    <span class="font-black text-xl ${idx < 3 ? 'text-gray-900' : 'text-indigo-900'}">${g.score}</span>
+                `;
+                container.appendChild(bar);
+            });
+            
+            createConfetti();
+        }
+
+        function resetToSetup() {
+            quizResult.classList.add('hidden');
+            quizSetup.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
