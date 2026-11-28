@@ -125,6 +125,13 @@
             background-color: #eff6ff;
             border-color: #3b82f6;
         }
+
+        /* Fullscreen Mode */
+        :fullscreen .slide-container,
+        :-webkit-full-screen .slide-container {
+            max-width: 94vw;
+            height: calc(100vh - 115px);
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -271,8 +278,41 @@
             </div>
         </div>
 
-        <!-- Slide 5: Aplikasi -->
+        <!-- Slide 5: Presentasi -->
         <div id="slide-5" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Ayo Bagikan Temuanmu</h2>
+            
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-4xl">👥</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (Studi Kasus LKPD)</h3>
+                        <p class="text-gray-700 mb-4">
+                            Perhatikan grafik fungsi \( f(x) = x^2 - 4x \). Jika kelompok Anda diminta menggeser fungsi ini sejauh <b>2 satuan ke kiri</b> dan <b>1 satuan ke bawah</b>.
+                        </p>
+                        
+                        <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-4">
+                            <h4 class="font-semibold text-indigo-900 mb-2">Pertanyaan Presentasi:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>Bagaimana persamaan fungsi yang baru?</li>
+                                <li><b>Analisis:</b> Bagaimana pengaruh translasi tersebut terhadap <i>titik potong sumbu X</i> dan <i>titik potong sumbu Y</i>? Jelaskan dengan grafik kasar atau aljabar di papan tulis!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 border-2 border-dashed border-gray-300 rounded-xl p-6 bg-gray-50/50">
+                <h4 class="text-center font-semibold text-gray-500 mb-2 uppercase tracking-wide text-sm">Kesimpulan Kelas</h4>
+                <div class="min-h-[100px] flex items-center justify-center text-gray-400 italic">
+                    (Ruang ini digunakan oleh guru untuk merangkum hasil presentasi kelompok secara lisan)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Aplikasi -->
+        <div id="slide-6" class="slide">
             <div class="terpadu-label">💼 APLIKASI</div>
             <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Uji Kemampuanmu</h2>
             
@@ -307,8 +347,8 @@
             </div>
         </div>
 
-        <!-- Slide 6: Gamifikasi -->
-        <div id="slide-6" class="slide">
+        <!-- Slide 7: Gamifikasi -->
+        <div id="slide-7" class="slide">
             <div class="terpadu-label">🎮 GAMIFIKASI</div>
             <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Tantangan Rebutan Kelompok</h2>
             
@@ -373,39 +413,6 @@
                     <button onclick="resetToSetup()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg">Kembali ke Pengaturan</button>
                 </div>
 
-            </div>
-        </div>
-
-        <!-- Slide 7: Presentasi -->
-        <div id="slide-7" class="slide">
-            <div class="terpadu-label">🗣️ PRESENTASI</div>
-            <h2 class="text-3xl font-bold text-indigo-900 mb-2 border-b-2 border-indigo-100 pb-2">Ayo Bagikan Temuanmu</h2>
-            
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
-                <div class="flex items-start gap-4">
-                    <div class="text-4xl">👥</div>
-                    <div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (Studi Kasus LKPD)</h3>
-                        <p class="text-gray-700 mb-4">
-                            Perhatikan grafik fungsi \( f(x) = x^2 - 4x \). Jika kelompok Anda diminta menggeser fungsi ini sejauh <b>2 satuan ke kiri</b> dan <b>1 satuan ke bawah</b>.
-                        </p>
-                        
-                        <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-4">
-                            <h4 class="font-semibold text-indigo-900 mb-2">Pertanyaan Presentasi:</h4>
-                            <ul class="list-disc list-inside text-gray-700 space-y-2">
-                                <li>Bagaimana persamaan fungsi yang baru?</li>
-                                <li><b>Analisis:</b> Bagaimana pengaruh translasi tersebut terhadap <i>titik potong sumbu X</i> dan <i>titik potong sumbu Y</i>? Jelaskan dengan grafik kasar atau aljabar di papan tulis!</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 border-2 border-dashed border-gray-300 rounded-xl p-6 bg-gray-50/50">
-                <h4 class="text-center font-semibold text-gray-500 mb-2 uppercase tracking-wide text-sm">Kesimpulan Kelas</h4>
-                <div class="min-h-[100px] flex items-center justify-center text-gray-400 italic">
-                    (Ruang ini digunakan oleh guru untuk merangkum hasil presentasi kelompok secara lisan)
-                </div>
             </div>
         </div>
 
@@ -581,9 +588,15 @@
                 Slide 1 dari 10
             </div>
             
-            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Mode Layar Penuh" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 text-sm font-medium rounded-lg transition-colors flex items-center gap-1.5">
+                    <span id="fullscreen-icon">â›¶</span>
+                    <span id="fullscreen-text" class="hidden sm:inline">Layar Penuh</span>
+                </button>
+                <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
                 Selanjutnya &#8594;
             </button>
+            </div>
         </div>
     </div>
 
@@ -593,7 +606,7 @@
         let globalTimeLeft = globalTimeMax;
         
         // Alokasi waktu (menit) untuk masing-masing slide (Total 110 menit, tersisa 10 mnt cadangan)
-        const slideAllocations = [10, 10, 15, 10, 15, 25, 10, 5, 5, 5]; 
+        const slideAllocations = [10, 10, 15, 10, 10, 15, 25, 5, 5, 5]; 
         let slideTimeLeft = 0;
         let timerInterval = null;
 
@@ -802,7 +815,7 @@
         sliderB.addEventListener('input', updateEksplorasi);
 
 
-        // --- SLIDE 5: APLIKASI ---
+        // --- SLIDE 6: APLIKASI ---
         function toggleAnswer() {
             const box = document.getElementById('solution-box');
             const btn = document.getElementById('btn-answer');
@@ -816,7 +829,7 @@
         }
 
 
-        // --- SLIDE 6: GAMIFIKASI REBUTAN ---
+        // --- SLIDE 7: GAMIFIKASI REBUTAN ---
         const quizData = [
             { type: 'pg', q: "Jika grafik fungsi \\( f(x) = x^2 \\) ditranslasikan 3 satuan ke atas, maka persamaan fungsi barunya adalah...", opts: ["\\( y = x^2 - 3 \\)", "\\( y = (x - 3)^2 \\)", "\\( y = x^2 + 3 \\)", "\\( y = (x + 3)^2 \\)"], ans: 2 },
             { type: 'pg', q: "Diketahui \\( f(x) = 2x - 1 \\). Jika grafik digeser ke kanan sejauh 2 satuan, hasil translasinya adalah...", opts: ["\\( y = 2x - 3 \\)", "\\( y = 2x - 5 \\)", "\\( y = 2x + 1 \\)", "\\( y = 2x + 3 \\)"], ans: 1 },
@@ -1107,6 +1120,56 @@
             quizSetup.classList.remove('hidden');
         }
 
+
+        // --- FULLSCREEN LOGIC ---
+        function toggleFullscreen() {
+            const docEl = document.documentElement;
+            const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (!isFs) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen();
+                } else if (docEl.webkitRequestFullscreen) {
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) {
+                    docEl.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function updateFullscreenButton() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+            const iconEl = document.getElementById('fullscreen-icon');
+            const textEl = document.getElementById('fullscreen-text');
+            const btnEl = document.getElementById('btn-fullscreen');
+            if (!iconEl || !textEl || !btnEl) return;
+
+            if (isFs) {
+                iconEl.innerText = 'âœ•';
+                textEl.innerText = 'Keluar Layar Penuh';
+                btnEl.title = 'Keluar dari Mode Layar Penuh (Esc)';
+            } else {
+                iconEl.innerText = 'â›¶';
+                textEl.innerText = 'Layar Penuh';
+                btnEl.title = 'Mode Layar Penuh';
+            }
+
+            if (currentSlide === 3 && typeof initCanvas === 'function') {
+                setTimeout(() => { initCanvas(); }, 150);
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+        document.addEventListener('MSFullscreenChange', updateFullscreenButton);
     </script>
 </body>
 </html>

@@ -132,6 +132,13 @@
         .toggle-checkbox-orange:checked + .toggle-label { background-color: #f97316; }
 
         .font-arabic { font-family: 'Amiri', serif; }
+
+        /* Fullscreen Mode */
+        :fullscreen .slide-container,
+        :-webkit-full-screen .slide-container {
+            max-width: 94vw;
+            height: calc(100vh - 115px);
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -300,6 +307,46 @@
         </div>
 
         <div id="slide-5" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Ayo Bagikan Temuanmu</h2>
+            
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-5xl">🎤</div>
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (Dari LKPD)</h3>
+                        <p class="text-gray-700 mb-4 text-lg">
+                            Bandingkan hasil refleksi \( f(x) = x^2 - 2x - 3 \) terhadap <b>Sumbu X</b> dan <b>Sumbu Y</b>.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-red-50 p-4 rounded border border-red-100">
+                                <h4 class="font-bold text-red-800 mb-1">Pertanyaan 1:</h4>
+                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Puncak</b> parabola setelah direfleksi terhadap sumbu X?</p>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded border border-emerald-100">
+                                <h4 class="font-bold text-emerald-800 mb-1">Pertanyaan 2:</h4>
+                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Potong Sumbu Y</b> setelah direfleksi terhadap sumbu Y?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded border border-orange-100">
+                            <h4 class="font-bold text-orange-800 mb-1">Diskusi Lanjutan (HOTS):</h4>
+                            <p class="text-gray-700">Mengapa refleksi terhadap garis \( y=x \) sering disebut fungsi invers? Syarat apa agar invers dari sebuah grafik bisa disebut "Fungsi"?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 border-2 border-dashed border-emerald-300 rounded-xl p-6 bg-emerald-50/50">
+                <h4 class="text-center font-semibold text-emerald-700 mb-2 uppercase tracking-wide text-sm">Catatan Kesimpulan Guru</h4>
+                <div class="min-h-[60px] flex items-center justify-center text-emerald-600/70 italic text-center">
+                    (Ruang ini digunakan guru untuk menegaskan hasil diskusi bahwa translasi & refleksi tidak mengubah bentuk/ukuran kurva, namun posisi dan orientasinya berubah)
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
             <div class="terpadu-label">💼 APLIKASI</div>
             <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Uji Kemampuanmu</h2>
             
@@ -343,7 +390,7 @@
             </div>
         </div>
 
-        <div id="slide-6" class="slide">
+        <div id="slide-7" class="slide">
             <div class="terpadu-label">🎮 GAMIFIKASI</div>
             <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Rebutan Kelompok: Master Refleksi</h2>
             
@@ -415,46 +462,6 @@
                     <button onclick="resetToSetup()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg">Mulai Permainan Baru</button>
                 </div>
 
-            </div>
-        </div>
-
-        <div id="slide-7" class="slide">
-            <div class="terpadu-label">🗣️ PRESENTASI</div>
-            <h2 class="text-3xl font-bold text-emerald-900 mb-2 border-b-2 border-emerald-100 pb-2">Ayo Bagikan Temuanmu</h2>
-            
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
-                <div class="flex items-start gap-4">
-                    <div class="text-5xl">🎤</div>
-                    <div class="w-full">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (Dari LKPD)</h3>
-                        <p class="text-gray-700 mb-4 text-lg">
-                            Bandingkan hasil refleksi \( f(x) = x^2 - 2x - 3 \) terhadap <b>Sumbu X</b> dan <b>Sumbu Y</b>.
-                        </p>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <div class="bg-red-50 p-4 rounded border border-red-100">
-                                <h4 class="font-bold text-red-800 mb-1">Pertanyaan 1:</h4>
-                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Puncak</b> parabola setelah direfleksi terhadap sumbu X?</p>
-                            </div>
-                            <div class="bg-emerald-50 p-4 rounded border border-emerald-100">
-                                <h4 class="font-bold text-emerald-800 mb-1">Pertanyaan 2:</h4>
-                                <p class="text-gray-700">Apa yang terjadi pada <b>Titik Potong Sumbu Y</b> setelah direfleksi terhadap sumbu Y?</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-orange-50 p-4 rounded border border-orange-100">
-                            <h4 class="font-bold text-orange-800 mb-1">Diskusi Lanjutan (HOTS):</h4>
-                            <p class="text-gray-700">Mengapa refleksi terhadap garis \( y=x \) sering disebut fungsi invers? Syarat apa agar invers dari sebuah grafik bisa disebut "Fungsi"?</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 border-2 border-dashed border-emerald-300 rounded-xl p-6 bg-emerald-50/50">
-                <h4 class="text-center font-semibold text-emerald-700 mb-2 uppercase tracking-wide text-sm">Catatan Kesimpulan Guru</h4>
-                <div class="min-h-[60px] flex items-center justify-center text-emerald-600/70 italic text-center">
-                    (Ruang ini digunakan guru untuk menegaskan hasil diskusi bahwa translasi & refleksi tidak mengubah bentuk/ukuran kurva, namun posisi dan orientasinya berubah)
-                </div>
             </div>
         </div>
 
@@ -628,9 +635,15 @@
                 Slide 1 dari 10
             </div>
             
-            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Mode Layar Penuh" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 text-sm font-medium rounded-lg transition-colors flex items-center gap-1.5">
+                    <span id="fullscreen-icon">â›¶</span>
+                    <span id="fullscreen-text" class="hidden sm:inline">Layar Penuh</span>
+                </button>
+                <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
                 Selanjutnya &#8594;
             </button>
+            </div>
         </div>
     </div>
 
@@ -640,7 +653,7 @@
         let globalTimeLeft = globalTimeMax;
         
         // Alokasi waktu (menit) untuk masing-masing slide (Total 115 menit)
-        const slideAllocations = [5, 10, 15, 15, 15, 30, 10, 5, 5, 5]; 
+        const slideAllocations = [5, 10, 15, 15, 10, 15, 30, 5, 5, 5]; 
         let slideTimeLeft = 0;
         let timerInterval = null;
 
@@ -733,7 +746,7 @@
         updateNav();
         startTimers();
 
-        // --- SLIDE 5 (APLIKASI) TOGGLE ---
+        // --- SLIDE 6 (APLIKASI) TOGGLE ---
         function toggleAplikasi(id) {
             const el = document.getElementById(id);
             if(el.classList.contains('hidden')) {
@@ -1131,6 +1144,56 @@
             quizResult.classList.add('hidden');
             quizSetup.classList.remove('hidden');
         }
+
+        // --- FULLSCREEN LOGIC ---
+        function toggleFullscreen() {
+            const docEl = document.documentElement;
+            const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (!isFs) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen();
+                } else if (docEl.webkitRequestFullscreen) {
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) {
+                    docEl.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function updateFullscreenButton() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+            const iconEl = document.getElementById('fullscreen-icon');
+            const textEl = document.getElementById('fullscreen-text');
+            const btnEl = document.getElementById('btn-fullscreen');
+            if (!iconEl || !textEl || !btnEl) return;
+
+            if (isFs) {
+                iconEl.innerText = 'âœ•';
+                textEl.innerText = 'Keluar Layar Penuh';
+                btnEl.title = 'Keluar dari Mode Layar Penuh (Esc)';
+            } else {
+                iconEl.innerText = 'â›¶';
+                textEl.innerText = 'Layar Penuh';
+                btnEl.title = 'Mode Layar Penuh';
+            }
+
+            if (currentSlide === 3 && typeof initCanvas === 'function') {
+                setTimeout(() => { initCanvas(); }, 150);
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+        document.addEventListener('MSFullscreenChange', updateFullscreenButton);
     </script>
 </body>
 </html>

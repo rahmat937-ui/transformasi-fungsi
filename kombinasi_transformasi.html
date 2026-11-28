@@ -144,6 +144,13 @@
         
         /* Highlight styles */
         .gold-glow { text-shadow: 0 0 10px rgba(234, 179, 8, 0.5); }
+
+        /* Fullscreen Mode */
+        :fullscreen .slide-container,
+        :-webkit-full-screen .slide-container {
+            max-width: 94vw;
+            height: calc(100vh - 115px);
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -353,6 +360,55 @@
         </div>
 
         <div id="slide-5" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Pameran Karya: Desain Motif Transformasi</h2>
+            <p class="text-slate-600 mb-6 text-lg">Presentasikan desain motif digital/manual yang telah kelompok kalian buat menggunakan kombinasi minimal 3 transformasi fungsi!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                
+                <!-- Galeri Placeholder 1 -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-r from-blue-100 to-indigo-100 relative p-4 flex items-center justify-center overflow-hidden">
+                        <!-- Abstract shapes representing transformations -->
+                        <div class="absolute w-16 h-16 bg-blue-500/40 rounded-full blur-md top-4 left-10 group-hover:translate-x-10 transition duration-700"></div>
+                        <div class="absolute w-20 h-20 bg-purple-500/40 rounded-lg blur-md bottom-2 right-10 rotate-45 group-hover:rotate-90 transition duration-700"></div>
+                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 1</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                        <h3 class="font-bold text-lg text-indigo-900">Kelompok Al-Khawarizmi</h3>
+                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = |x| \)</p>
+                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Dilatasi k=2, Rotasi 90°, Translasi (3, -2)</p>
+                    </div>
+                </div>
+
+                <!-- Galeri Placeholder 2 -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-r from-emerald-100 to-teal-100 relative p-4 flex items-center justify-center overflow-hidden">
+                        <div class="absolute w-full h-2 bg-emerald-500/30 transform rotate-12 group-hover:-rotate-12 transition duration-700"></div>
+                        <div class="absolute w-full h-2 bg-teal-500/30 transform -rotate-12 group-hover:rotate-12 transition duration-700"></div>
+                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 2</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                        <h3 class="font-bold text-lg text-teal-900">Kelompok Al-Kindi</h3>
+                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = x^2 \)</p>
+                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Refleksi Y, Refleksi X, Translasi (-2, 5)</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-8 bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2">📢 Instruksi Presentasi:</h4>
+                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                    <li>Sebutkan fungsi dasar yang digunakan.</li>
+                    <li>Jelaskan urutan transformasi yang diterapkan langkah demi langkah.</li>
+                    <li>Sebutkan fungsi persamaan akhir dari desain kalian.</li>
+                    <li>Sampaikan satu nilai positif (refleksi) yang didapat saat mengerjakan proyek ini.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
             <div class="terpadu-label">💼 APLIKASI</div>
             <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Uji Kemampuanmu</h2>
             <p class="text-slate-600 mb-4">Mari terapkan konsep yang telah dirumuskan untuk menyelesaikan masalah kontekstual.</p>
@@ -408,7 +464,7 @@
             </div>
         </div>
 
-        <div id="slide-6" class="slide">
+        <div id="slide-7" class="slide">
             <div class="terpadu-label">🎮 GAMIFIKASI</div>
             <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Tantangan Rebutan: Master Kombinasi</h2>
             
@@ -475,55 +531,6 @@
 
                     <button onclick="resetToSetup()" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold py-3 px-8 rounded-full relative z-10 transition">Kembali ke Pengaturan</button>
                 </div>
-            </div>
-        </div>
-
-        <div id="slide-7" class="slide">
-            <div class="terpadu-label">🗣️ PRESENTASI</div>
-            <h2 class="text-3xl font-bold text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">Pameran Karya: Desain Motif Transformasi</h2>
-            <p class="text-slate-600 mb-6 text-lg">Presentasikan desain motif digital/manual yang telah kelompok kalian buat menggunakan kombinasi minimal 3 transformasi fungsi!</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
-                
-                <!-- Galeri Placeholder 1 -->
-                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
-                    <div class="h-40 bg-gradient-to-r from-blue-100 to-indigo-100 relative p-4 flex items-center justify-center overflow-hidden">
-                        <!-- Abstract shapes representing transformations -->
-                        <div class="absolute w-16 h-16 bg-blue-500/40 rounded-full blur-md top-4 left-10 group-hover:translate-x-10 transition duration-700"></div>
-                        <div class="absolute w-20 h-20 bg-purple-500/40 rounded-lg blur-md bottom-2 right-10 rotate-45 group-hover:rotate-90 transition duration-700"></div>
-                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 1</span>
-                    </div>
-                    <div class="p-4 bg-slate-50 border-t border-slate-100">
-                        <h3 class="font-bold text-lg text-indigo-900">Kelompok Al-Khawarizmi</h3>
-                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = |x| \)</p>
-                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Dilatasi k=2, Rotasi 90°, Translasi (3, -2)</p>
-                    </div>
-                </div>
-
-                <!-- Galeri Placeholder 2 -->
-                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden group hover:shadow-lg transition">
-                    <div class="h-40 bg-gradient-to-r from-emerald-100 to-teal-100 relative p-4 flex items-center justify-center overflow-hidden">
-                        <div class="absolute w-full h-2 bg-emerald-500/30 transform rotate-12 group-hover:-rotate-12 transition duration-700"></div>
-                        <div class="absolute w-full h-2 bg-teal-500/30 transform -rotate-12 group-hover:rotate-12 transition duration-700"></div>
-                        <span class="font-bold text-slate-400 z-10 text-xl tracking-widest uppercase">Ruang Karya 2</span>
-                    </div>
-                    <div class="p-4 bg-slate-50 border-t border-slate-100">
-                        <h3 class="font-bold text-lg text-teal-900">Kelompok Al-Kindi</h3>
-                        <p class="text-sm text-slate-600 mt-1"><b>Fungsi Dasar:</b> \( f(x) = x^2 \)</p>
-                        <p class="text-sm text-slate-600"><b>Kombinasi:</b> Refleksi Y, Refleksi X, Translasi (-2, 5)</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="mt-8 bg-blue-50 border border-blue-200 p-4 rounded-xl">
-                <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2">📢 Instruksi Presentasi:</h4>
-                <ul class="list-disc list-inside text-slate-700 space-y-1">
-                    <li>Sebutkan fungsi dasar yang digunakan.</li>
-                    <li>Jelaskan urutan transformasi yang diterapkan langkah demi langkah.</li>
-                    <li>Sebutkan fungsi persamaan akhir dari desain kalian.</li>
-                    <li>Sampaikan satu nilai positif (refleksi) yang didapat saat mengerjakan proyek ini.</li>
-                </ul>
             </div>
         </div>
 
@@ -717,9 +724,15 @@
                 Slide 1 dari 10
             </div>
             
-            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Mode Layar Penuh" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 text-sm font-medium rounded-lg transition-colors flex items-center gap-1.5">
+                    <span id="fullscreen-icon">â›¶</span>
+                    <span id="fullscreen-text" class="hidden sm:inline">Layar Penuh</span>
+                </button>
+                <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
                 Selanjutnya &#8594;
             </button>
+            </div>
         </div>
     </div>
 
@@ -729,8 +742,8 @@
         let globalTimeLeft = globalTimeMax;
         
         // Alokasi waktu (menit) per slide. Total harus mendekati 120.
-        // [Pembukaan, Telaah, Eksplorasi, Rumuskan, Aplikasi, Gamifikasi(Paling Lama), Presentasi, Duniawi, Ukhrowi, Ringkasan]
-        const slideAllocations = [5, 10, 15, 10, 15, 30, 15, 10, 5, 5]; 
+        // [Pembukaan, Telaah, Eksplorasi, Rumuskan, Presentasi, Aplikasi, Gamifikasi(Paling Lama), Duniawi, Ukhrowi, Ringkasan]
+        const slideAllocations = [5, 10, 15, 10, 15, 15, 30, 10, 5, 5]; 
         let slideTimeLeft = 0;
         let timerInterval = null;
 
@@ -1142,6 +1155,56 @@
         }
 
         function resetToSetup() { qResult.classList.add('hidden'); qSetup.classList.remove('hidden'); }
+
+        // --- FULLSCREEN LOGIC ---
+        function toggleFullscreen() {
+            const docEl = document.documentElement;
+            const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (!isFs) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen();
+                } else if (docEl.webkitRequestFullscreen) {
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) {
+                    docEl.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function updateFullscreenButton() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+            const iconEl = document.getElementById('fullscreen-icon');
+            const textEl = document.getElementById('fullscreen-text');
+            const btnEl = document.getElementById('btn-fullscreen');
+            if (!iconEl || !textEl || !btnEl) return;
+
+            if (isFs) {
+                iconEl.innerText = 'âœ•';
+                textEl.innerText = 'Keluar Layar Penuh';
+                btnEl.title = 'Keluar dari Mode Layar Penuh (Esc)';
+            } else {
+                iconEl.innerText = 'â›¶';
+                textEl.innerText = 'Layar Penuh';
+                btnEl.title = 'Mode Layar Penuh';
+            }
+
+            if (currentSlide === 3 && typeof initCanvas === 'function') {
+                setTimeout(() => { initCanvas(); }, 150);
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+        document.addEventListener('MSFullscreenChange', updateFullscreenButton);
     </script>
 </body>
 </html>

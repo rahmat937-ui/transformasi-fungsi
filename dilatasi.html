@@ -131,6 +131,13 @@
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%; height: 6px; cursor: pointer; background: #e2e8f0; border-radius: 3px;
         }
+
+        /* Fullscreen Mode */
+        :fullscreen .slide-container,
+        :-webkit-full-screen .slide-container {
+            max-width: 94vw;
+            height: calc(100vh - 115px);
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -292,6 +299,41 @@
         </div>
 
         <div id="slide-5" class="slide">
+            <div class="terpadu-label">🗣️ PRESENTASI</div>
+            <h2 class="text-3xl font-bold text-purple-900 mb-2 border-b-2 border-purple-100 pb-2">Ayo Bagikan Temuanmu</h2>
+            
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-5xl">🎤</div>
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (LKPD)</h3>
+                        <p class="text-gray-700 mb-4 text-lg">
+                            Bandingkan hasil dilatasi vertikal fungsi \( f(x) = x^2 - 4x + 3 \) dengan faktor skala \( k=2 \) dan \( k=\frac{1}{2} \).
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-blue-50 p-4 rounded border border-blue-100">
+                                <h4 class="font-bold text-blue-800 mb-1">Fokus Analisis 1: Titik Potong X</h4>
+                                <p class="text-gray-700">Mengapa pada dilatasi vertikal, letak titik potong terhadap sumbu X <b>TIDAK BERUBAH</b> (tetap di akar-akarnya)?</p>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded border border-purple-100">
+                                <h4 class="font-bold text-purple-800 mb-1">Fokus Analisis 2: Titik Potong Y</h4>
+                                <p class="text-gray-700">Mengapa letak titik potong terhadap sumbu Y justru berubah mengikuti faktor skala \( k \)?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 border-2 border-dashed border-purple-300 rounded-xl p-6 bg-purple-50/50">
+                <h4 class="text-center font-semibold text-purple-700 mb-2 uppercase tracking-wide text-sm">Catatan Kesimpulan Guru</h4>
+                <div class="min-h-[60px] flex items-center justify-center text-purple-600/70 italic text-center">
+                    (Ruang ini digunakan guru untuk menegaskan bahwa pada dilatasi vertikal y=k·f(x), saat y=0 (akar), nilai x tidak terpengaruh oleh k. Sebaliknya, saat x=0, nilai y langsung dikalikan k).
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide">
             <div class="terpadu-label">💼 APLIKASI</div>
             <h2 class="text-3xl font-bold text-purple-900 mb-2 border-b-2 border-purple-100 pb-2">Uji Kemampuanmu</h2>
             
@@ -335,7 +377,7 @@
             </div>
         </div>
 
-        <div id="slide-6" class="slide">
+        <div id="slide-7" class="slide">
             <div class="terpadu-label">🎮 GAMIFIKASI</div>
             <h2 class="text-3xl font-bold text-purple-900 mb-2 border-b-2 border-purple-100 pb-2">Tantangan Rebutan: Master Dilatasi</h2>
             
@@ -402,41 +444,6 @@
                     <button onclick="resetToSetup()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg relative z-10">Mulai Permainan Baru</button>
                 </div>
 
-            </div>
-        </div>
-
-        <div id="slide-7" class="slide">
-            <div class="terpadu-label">🗣️ PRESENTASI</div>
-            <h2 class="text-3xl font-bold text-purple-900 mb-2 border-b-2 border-purple-100 pb-2">Ayo Bagikan Temuanmu</h2>
-            
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
-                <div class="flex items-start gap-4">
-                    <div class="text-5xl">🎤</div>
-                    <div class="w-full">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bahan Diskusi Kelas (LKPD)</h3>
-                        <p class="text-gray-700 mb-4 text-lg">
-                            Bandingkan hasil dilatasi vertikal fungsi \( f(x) = x^2 - 4x + 3 \) dengan faktor skala \( k=2 \) dan \( k=\frac{1}{2} \).
-                        </p>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <div class="bg-blue-50 p-4 rounded border border-blue-100">
-                                <h4 class="font-bold text-blue-800 mb-1">Fokus Analisis 1: Titik Potong X</h4>
-                                <p class="text-gray-700">Mengapa pada dilatasi vertikal, letak titik potong terhadap sumbu X <b>TIDAK BERUBAH</b> (tetap di akar-akarnya)?</p>
-                            </div>
-                            <div class="bg-purple-50 p-4 rounded border border-purple-100">
-                                <h4 class="font-bold text-purple-800 mb-1">Fokus Analisis 2: Titik Potong Y</h4>
-                                <p class="text-gray-700">Mengapa letak titik potong terhadap sumbu Y justru berubah mengikuti faktor skala \( k \)?</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 border-2 border-dashed border-purple-300 rounded-xl p-6 bg-purple-50/50">
-                <h4 class="text-center font-semibold text-purple-700 mb-2 uppercase tracking-wide text-sm">Catatan Kesimpulan Guru</h4>
-                <div class="min-h-[60px] flex items-center justify-center text-purple-600/70 italic text-center">
-                    (Ruang ini digunakan guru untuk menegaskan bahwa pada dilatasi vertikal y=k·f(x), saat y=0 (akar), nilai x tidak terpengaruh oleh k. Sebaliknya, saat x=0, nilai y langsung dikalikan k).
-                </div>
             </div>
         </div>
 
@@ -620,9 +627,15 @@
                 Slide 1 dari 10
             </div>
             
-            <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Mode Layar Penuh" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 text-sm font-medium rounded-lg transition-colors flex items-center gap-1.5">
+                    <span id="fullscreen-icon">â›¶</span>
+                    <span id="fullscreen-text" class="hidden sm:inline">Layar Penuh</span>
+                </button>
+                <button onclick="nextSlide()" id="btn-next" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1.5 text-sm font-medium rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
                 Selanjutnya &#8594;
             </button>
+            </div>
         </div>
     </div>
 
@@ -632,7 +645,7 @@
         let globalTimeLeft = globalTimeMax;
         
         // Alokasi waktu (menit) untuk masing-masing slide (Total ~120 menit)
-        const slideAllocations = [5, 10, 15, 15, 15, 30, 10, 5, 5, 10]; 
+        const slideAllocations = [5, 10, 15, 15, 10, 15, 30, 5, 5, 10]; 
         let slideTimeLeft = 0;
         let timerInterval = null;
 
@@ -726,7 +739,7 @@
         updateNav();
         startTimers();
 
-        // --- SLIDE 5 (APLIKASI) TOGGLE ---
+        // --- SLIDE 6 (APLIKASI) TOGGLE ---
         function toggleSolusi(id, btn) {
             const el = document.getElementById(id);
             if(el.classList.contains('hidden')) {
@@ -1188,6 +1201,56 @@
             quizResult.classList.add('hidden');
             quizSetup.classList.remove('hidden');
         }
+
+        // --- FULLSCREEN LOGIC ---
+        function toggleFullscreen() {
+            const docEl = document.documentElement;
+            const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (!isFs) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen();
+                } else if (docEl.webkitRequestFullscreen) {
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) {
+                    docEl.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function updateFullscreenButton() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+            const iconEl = document.getElementById('fullscreen-icon');
+            const textEl = document.getElementById('fullscreen-text');
+            const btnEl = document.getElementById('btn-fullscreen');
+            if (!iconEl || !textEl || !btnEl) return;
+
+            if (isFs) {
+                iconEl.innerText = 'âœ•';
+                textEl.innerText = 'Keluar Layar Penuh';
+                btnEl.title = 'Keluar dari Mode Layar Penuh (Esc)';
+            } else {
+                iconEl.innerText = 'â›¶';
+                textEl.innerText = 'Layar Penuh';
+                btnEl.title = 'Mode Layar Penuh';
+            }
+
+            if (currentSlide === 3 && typeof initCanvas === 'function') {
+                setTimeout(() => { initCanvas(); }, 150);
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+        document.addEventListener('MSFullscreenChange', updateFullscreenButton);
     </script>
 </body>
 </html>
